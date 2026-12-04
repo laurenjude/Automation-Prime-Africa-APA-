@@ -147,8 +147,8 @@ export default function Home() {
             className="hero-h1 font-heading font-bold leading-tight mb-4"
             style={{ fontSize: "clamp(1.875rem, 7vw, 2.75rem)" }}>
             <TypewriterText
-              text="Missed calls. Lost leads. Unpaid fees. Handled while you sleep."
-              highlightFrom="Handled"
+              text="Missed calls. Lost leads. Unpaid fees. Caught while you sleep."
+              highlightFrom="Caught"
             />
           </h1>
 
@@ -252,8 +252,8 @@ export default function Home() {
               marginBottom: "1.25rem",
             }}>
             <TypewriterText
-              text="Missed calls. Lost leads. Unpaid fees. Handled while you sleep."
-              highlightFrom="Handled"
+              text="Missed calls. Lost leads. Unpaid fees. Caught while you sleep."
+              highlightFrom="Caught"
             />
           </h1>
 
@@ -549,7 +549,7 @@ export default function Home() {
                 </p>
 
                 <p className="text-white-muted mb-8" style={{ fontSize: "14px", lineHeight: 1.7 }}>
-                  Led by our in-house cybersecurity specialist, the lab takes teams through guided attack and defence
+                  Led by our in-house cybersecurity team, the lab takes teams through guided attack and defence
                   scenarios and tracks their progress. It is the same principle behind every system we ship: automate it, then protect it.
                 </p>
 
