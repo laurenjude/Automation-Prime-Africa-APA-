@@ -215,7 +215,7 @@ export default function Home() {
       <section
         className="hidden md:flex"
         style={{
-          height: "100vh",
+          minHeight: "100vh",
           overflow: "hidden",
           backgroundColor: "#0D1117",
         }}>
@@ -247,7 +247,7 @@ export default function Home() {
           <h1
             className="font-heading font-bold leading-tight relative z-10"
             style={{
-              fontSize: "52px",
+              fontSize: "clamp(34px, min(3.6vw, 7vh), 52px)",
               lineHeight: 1.08,
               marginBottom: "1.25rem",
             }}>
