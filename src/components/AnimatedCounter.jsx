@@ -8,7 +8,8 @@ export default function AnimatedCounter({ target, suffix = '', duration = 2000 }
   useEffect(() => {
     if (!isInView) return;
 
-    const isNumeric = !isNaN(parseInt(target));
+    // Only pure numbers count up; values like "24/7" display as written
+    const isNumeric = /^\d+$/.test(String(target));
     if (!isNumeric) {
       setCount(target);
       return;
@@ -28,7 +29,7 @@ export default function AnimatedCounter({ target, suffix = '', duration = 2000 }
     requestAnimationFrame(animate);
   }, [isInView, target, duration]);
 
-  const displayValue = !isNaN(parseInt(target)) ? count : target;
+  const displayValue = /^\d+$/.test(String(target)) ? count : target;
 
   return (
     <span ref={ref} className="tabular-nums">

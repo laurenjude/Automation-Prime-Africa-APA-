@@ -3,9 +3,9 @@ import ScrollFadeIn from './ScrollFadeIn';
 
 const stats = [
   { value: '15', suffix: '+', label: 'Production Systems Built' },
-  { value: '40', suffix: '+', label: 'Automation Nodes Deployed' },
-  { value: '4', suffix: '', label: 'Industries Served' },
-  { value: '24/7', suffix: '', label: 'System Availability' },
+  { value: '47', suffix: '', label: 'Languages Covered for One Live Client' },
+  { value: '7', suffix: '', label: 'Industries Built For' },
+  { value: '24/7', suffix: '', label: 'Always-On Operations' },
 ];
 
 export default function StatsSection() {

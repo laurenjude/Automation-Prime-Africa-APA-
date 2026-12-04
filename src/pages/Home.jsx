@@ -144,10 +144,20 @@ export default function Home() {
           className="relative z-10 w-full max-w-3xl mx-auto px-6 flex flex-col items-center"
           style={{ paddingBottom: "25vh" }}>
           <h1
-            className="hero-h1 font-heading font-bold leading-tight mb-8"
+            className="hero-h1 font-heading font-bold leading-tight mb-4"
             style={{ fontSize: "clamp(1.875rem, 7vw, 2.75rem)" }}>
-            <TypewriterText text="Smart Systems. Real Results. Built for Africa." />
+            <TypewriterText
+              text="Missed calls. Lost leads. Unpaid fees. Handled while you sleep."
+              highlightFrom="Handled"
+            />
           </h1>
+
+          <p
+            className="hero-input text-base mb-8 max-w-md"
+            style={{ color: "#C9CED6", lineHeight: 1.6 }}>
+            AI automation and cybersecurity for African businesses. Built,
+            tested and protected by one team.
+          </p>
 
           <div className="hero-input hero-input-wrap w-full max-w-xl">
             <div
@@ -239,10 +249,27 @@ export default function Home() {
             style={{
               fontSize: "52px",
               lineHeight: 1.08,
+              marginBottom: "1.25rem",
+            }}>
+            <TypewriterText
+              text="Missed calls. Lost leads. Unpaid fees. Handled while you sleep."
+              highlightFrom="Handled"
+            />
+          </h1>
+
+          {/* Supporting line */}
+          <p
+            className="hero-input relative z-10"
+            style={{
+              color: "#C9CED6",
+              fontSize: "18px",
+              lineHeight: 1.6,
+              maxWidth: "480px",
               marginBottom: "2rem",
             }}>
-            <TypewriterText text="Smart Systems. Real Results. Built for Africa." />
-          </h1>
+            AI automation and cybersecurity for African businesses. Built,
+            tested and protected by one team.
+          </p>
 
           {/* Input bar */}
           <div
@@ -363,7 +390,7 @@ export default function Home() {
               </h2>
               <div className="gold-line" />
               <p className="text-white-muted mt-5 text-base max-w-xl mx-auto">
-                Four production-ready systems designed for specific industries
+                Production-ready systems, each built for a specific industry and live in weeks
               </p>
             </div>
           </ScrollFadeIn>
@@ -393,7 +420,7 @@ export default function Home() {
               </h2>
               <div className="gold-line" />
               <p className="text-white-muted mt-5 text-base max-w-xl mx-auto">
-                See what our systems look like in production — five platforms across healthcare, hospitality, interpreting, education, and cybersecurity
+                Five live platforms you can click into today, across healthcare, hospitality, language services, education and cybersecurity
               </p>
             </div>
           </ScrollFadeIn>
@@ -410,24 +437,19 @@ export default function Home() {
                 }}
               >
                 <p className="text-xs font-bold tracking-widest uppercase mb-5" style={{ color: "#D4A843" }}>
-                  Interpreting Platform — Live Client Project
+                  Interpreting Platform — Live Paying Client
                 </p>
 
                 <h3 className="font-heading font-bold text-white mb-1" style={{ fontSize: "28px" }}>
                   Horizon Interpreters
                 </h3>
                 <p className="font-semibold mb-5" style={{ color: "#D4A843", fontSize: "14px" }}>
-                  Bridging Language Gaps, Connecting People
+                  A UK interpreting firm covering 47 languages, now booked, confirmed and invoiced automatically.
                 </p>
 
                 <p className="text-white-muted mb-8" style={{ fontSize: "14px", lineHeight: 1.7 }}>
-                  A complete digital platform built for a UK-based interpreting service covering 47 languages.
-                  The system includes a custom website with animated hero and online booking, an Airtable
-                  database managing interpreters, bookings, and clients, three automated n8n workflows handling
-                  booking confirmations, appointment reminders, and job completion with branded invoicing,
-                  Telegram notifications for interpreter coordination, and Cloudflare email routing for
-                  professional business email. Built and delivered as a paid client project from initial
-                  proposal through to live deployment.
+                  We built their website, booking flow and three n8n workflows that confirm jobs, send reminders and issue
+                  branded invoices. Interpreters get new assignments instantly on Telegram, so nothing waits in an inbox.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 mb-6">
@@ -477,17 +499,12 @@ export default function Home() {
                   LedgerEd
                 </h3>
                 <p className="font-semibold mb-5" style={{ color: "#D4A843", fontSize: "14px" }}>
-                  Financial Transparency for Schools
+                  Every fee, salary and expense a school handles, visible from the owner's phone.
                 </p>
 
                 <p className="text-white-muted mb-8" style={{ fontSize: "14px", lineHeight: 1.7 }}>
-                  A school financial transparency platform giving proprietors real-time visibility into fee
-                  collection, payroll, and expenses from their phone. Built with Supabase and React, the system
-                  features role-based access for proprietors, bursary officers, principals, and administrators.
-                  It handles student fee tracking with digital receipt generation, teacher payroll management
-                  with a two-person approval workflow, comprehensive reporting with print and CSV export, and a
-                  full audit trail for every financial transaction. Currently being validated against a
-                  2,000-student school in Cameroon.
+                  Fee tracking with digital receipts, payroll with two-person approval, and a full audit trail on every
+                  transaction. Now in pilot with a 2,000-student school in Cameroon.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 mb-6">
@@ -521,22 +538,19 @@ export default function Home() {
                 }}
               >
                 <p className="text-xs font-bold tracking-widest uppercase mb-5" style={{ color: "#D4A843" }}>
-                  Cybersecurity Training Platform — Live Assessment Lab
+                  Cybersecurity — Live Assessment Lab
                 </p>
 
                 <h3 className="font-heading font-bold text-white mb-1" style={{ fontSize: "28px" }}>
                   APA Security Lab
                 </h3>
                 <p className="font-semibold mb-5" style={{ color: "#D4A843", fontSize: "14px" }}>
-                  Sharpen Your Defenses, Stay Ahead of Threats
+                  Find the gaps in your team's defences before an attacker does.
                 </p>
 
                 <p className="text-white-muted mb-8" style={{ fontSize: "14px", lineHeight: 1.7 }}>
-                  A secure training and assessment platform for cybersecurity teams to practice real-world
-                  attack and defense scenarios in a controlled environment. The system features role-based
-                  login, guided security challenges, and progress tracking so teams can benchmark their skills
-                  and close gaps before an actual breach does. Our first step into cybersecurity, built with
-                  the same automation-first approach we bring to every client platform.
+                  Led by our in-house cybersecurity specialist, the lab takes teams through guided attack and defence
+                  scenarios and tracks their progress. It is the same principle behind every system we ship: automate it, then protect it.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 mb-6">
@@ -582,17 +596,14 @@ export default function Home() {
                 <p
                   className="font-semibold mb-5"
                   style={{ color: "#D4A843", fontSize: "14px" }}>
-                  Crafted Burgers. Real Flavor.
+                  A restaurant phone line that never rings out.
                 </p>
 
                 <p
                   className="text-white-muted mb-8"
                   style={{ fontSize: "14px", lineHeight: 1.7 }}>
-                  Ember &amp; Bun uses our AI Voice Concierge to handle phone
-                  orders and reservations 24/7. Customers call, the AI takes
-                  their order, confirms details, and sends a confirmation. No
-                  missed calls, no hold times, no additional staff needed. This
-                  is what automation looks like when it is done right.
+                  Our AI Voice Concierge answers every call, takes the order or reservation, confirms the details
+                  and sends a confirmation. Call it yourself and hear how it handles a real customer.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 mb-6">
@@ -640,16 +651,12 @@ export default function Home() {
                   OrthoClinic Pro
                 </h3>
                 <p className="font-semibold mb-5" style={{ color: "#D4A843", fontSize: "14px" }}>
-                  Your Smile, Our Priority
+                  Bookings, reminders and payments run themselves, so staff can focus on patients.
                 </p>
 
                 <p className="text-white-muted mb-8" style={{ fontSize: "14px", lineHeight: 1.7 }}>
-                  OrthoClinic Pro is a complete clinic management platform handling patient registration,
-                  appointment scheduling, payment tracking, automated reminders, and end-of-treatment flows.
-                  Clinic staff log into a branded dashboard to manage their entire operation. Patients book
-                  consultations through a public booking page. Five automated workflows run behind the scenes
-                  handling reminders, payment processing, deadline tracking, and treatment completion
-                  notifications. Zero manual spreadsheets. Zero missed appointments. Zero forgotten follow-ups.
+                  Patients book online, five workflows handle reminders, payments and follow-ups, and staff run the
+                  whole clinic from one dashboard. Try the booking page to see it from the patient's side.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 mb-6">

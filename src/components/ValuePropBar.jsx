@@ -14,8 +14,8 @@ const props = [
   },
   {
     icon: ShieldCheck,
-    title: 'ZERO ERRORS',
-    desc: 'Consistent processes. Reliable results.',
+    title: 'TESTED AND SECURED',
+    desc: 'Every workflow tested with real data before it goes live.',
   },
   {
     icon: TrendingUp,

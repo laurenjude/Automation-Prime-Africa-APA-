@@ -1,113 +1,90 @@
 import { useState, useEffect } from "react";
 
-export default function TypewriterText({ text }) {
-  const [displayedText, setDisplayedText] = useState("");
+/**
+ * Types `text` once, then holds the full line.
+ * Characters from `highlightFrom` onward render in gold.
+ * Untyped characters are kept invisible so the layout never jumps,
+ * and the full text is always present for screen readers and search engines.
+ */
+export default function TypewriterText({ text, highlightFrom }) {
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const [typedCount, setTypedCount] = useState(prefersReducedMotion ? text.length : 0);
   const [showCursor, setShowCursor] = useState(false);
-  const [typingComplete, setTypingComplete] = useState(false);
 
   useEffect(() => {
-    // Start after 0.5s delay
+    if (prefersReducedMotion) return;
+
+    let typeInterval;
+    let blinkInterval;
+    setTypedCount(0);
+
     const startDelay = setTimeout(() => {
       setShowCursor(true);
+      let current = 0;
+      typeInterval = setInterval(() => {
+        current++;
+        setTypedCount(current);
+        if (current >= text.length) {
+          clearInterval(typeInterval);
+          // Cursor blinks 3 times, then disappears and the line stays
+          let blinks = 0;
+          blinkInterval = setInterval(() => {
+            blinks++;
+            setShowCursor((prev) => !prev);
+            if (blinks >= 6) {
+              clearInterval(blinkInterval);
+              setShowCursor(false);
+            }
+          }, 350);
+        }
+      }, 45);
+    }, 400);
 
-      const startTyping = () => {
-        let currentIndex = 0;
-        const typeInterval = setInterval(() => {
-          if (currentIndex < text.length) {
-            setDisplayedText(text.substring(0, currentIndex + 1));
-            currentIndex++;
-          } else {
-            // Typing complete
-            clearInterval(typeInterval);
-            setTypingComplete(true);
+    return () => {
+      clearTimeout(startDelay);
+      clearInterval(typeInterval);
+      clearInterval(blinkInterval);
+    };
+  }, [text, prefersReducedMotion]);
 
-            // Cursor blinks 3 more times after typing
-            let blinks = 0;
-            const blinkInterval = setInterval(() => {
-              blinks++;
-              setShowCursor((prev) => !prev);
-
-              if (blinks >= 6) {
-                // 3 full blinks = 6 toggles
-                clearInterval(blinkInterval);
-                setShowCursor(false);
-
-                // Wait 1 second then restart the animation
-                const restartDelay = setTimeout(() => {
-                  setDisplayedText("");
-                  setTypingComplete(false);
-                  setShowCursor(true);
-                  startTyping();
-                }, 1000);
-
-                return () => clearTimeout(restartDelay);
-              }
-            }, 350); // 0.35s per blink toggle (0.7s per full blink)
-          }
-        }, 60); // 60ms per character
-
-        return () => clearInterval(typeInterval);
-      };
-
-      startTyping();
-    }, 500); // 0.5s delay before starting
-
-    return () => clearTimeout(startDelay);
-  }, [text]);
-
-  // Find where "Built for " starts
-  const builtForIndex = text.indexOf("Built for ");
-  const africaIndex = text.indexOf("Africa.");
-
-  // Build the display with proper styling
-  const renderText = () => {
-    const chars = displayedText.split("");
-    return chars.map((char, index) => {
-      const isGoldPart = builtForIndex !== -1 && index >= builtForIndex;
-      const isAfricaPulse =
-        typingComplete &&
-        africaIndex !== -1 &&
-        index >= africaIndex &&
-        index < africaIndex + 8;
-
-      return (
-        <span
-          key={index}
-          className={isAfricaPulse ? "typewriter-africa-pulse" : ""}
-          style={{
-            color: isGoldPart ? "#D4A843" : "white",
-          }}>
-          {char}
-        </span>
-      );
-    });
-  };
+  const goldStart = highlightFrom ? text.indexOf(highlightFrom) : -1;
 
   return (
     <span style={{ position: "relative", display: "inline" }}>
-      <style>{`
-        @keyframes goldPulse {
-          0%, 100% { text-shadow: 0 0 0px transparent; }
-          50%       { text-shadow: 0 0 20px rgba(212, 168, 67, 0.4); }
-        }
-        .typewriter-africa-pulse {
-          animation: goldPulse 2s infinite;
-        }
-      `}</style>
+      {/* Full headline for screen readers and search engines */}
+      <span className="sr-only">{text}</span>
 
-      {renderText()}
-
-      {showCursor && (
-        <span
-          style={{
-            display: "inline-block",
-            color: "#D4A843",
-            animation: "blink 0.7s infinite",
-            marginLeft: "2px",
-          }}>
-          |
-        </span>
-      )}
+      <span aria-hidden="true">
+        {text.split("").map((char, index) => {
+          const isGold = goldStart !== -1 && index >= goldStart;
+          const isTyped = index < typedCount;
+          return (
+            <span
+              key={index}
+              style={{
+                color: isGold ? "#D4A843" : "white",
+                opacity: isTyped ? 1 : 0,
+              }}>
+              {char}
+              {showCursor && index === typedCount - 1 && (
+                <span
+                  style={{
+                    position: "absolute",
+                    color: "#D4A843",
+                    animation: "blink 0.7s infinite",
+                    marginLeft: "2px",
+                  }}>
+                  |
+                </span>
+              )}
+            </span>
+          );
+        })}
+      </span>
     </span>
   );
 }

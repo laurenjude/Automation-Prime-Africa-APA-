@@ -52,7 +52,7 @@ const services = [
     problem: 'Law firms track cases in paper folders, deadlines in notebooks, invoices in Excel. One missed deadline can cost an entire case.',
     solution: 'Six interconnected workflows behind a branded web dashboard with login, case management, document classification, deadline tracking, billing, and morning executive briefings.',
     stats: [
-      { value: 'Zero', label: 'Missed Deadlines' },
+      { value: 'Auto', label: 'Deadline Reminders' },
       { value: '6', label: 'Interconnected Workflows' },
       { value: 'Full', label: 'Web Dashboard' },
       { value: '3–6 Weeks', label: 'Setup Time' },
