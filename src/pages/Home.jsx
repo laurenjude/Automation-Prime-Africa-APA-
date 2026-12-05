@@ -3,7 +3,8 @@ import LiveFeed from '../components/LiveFeed';
 import NightShift from '../components/NightShift';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, ShieldCheck, Check } from 'lucide-react';
-import { Reveal, Frame, SectionHead, ExternalLink, HoverTilt, Sky, Sheet, RevealWords } from '../components/ui';
+import { Reveal, Frame, SectionHead, SectionLabel, ExternalLink, HoverTilt, Sky, Sheet, RevealWords } from '../components/ui';
+import ProcessArt from '../components/ProcessArt';
 import AnimatedCounter from '../components/AnimatedCounter';
 import { INDUSTRIES, STATS, STEPS, TESTIMONIAL, CALENDLY } from '../data/site';
 
@@ -105,7 +106,7 @@ function Strip() {
     <div className="marquee-wrap overflow-hidden py-10 md:py-14" aria-hidden="true">
       <div className="marquee">
         {row.map((t, i) => (
-          <span key={i} className="flex items-center font-display italic text-2xl md:text-3xl text-muted whitespace-nowrap px-6">
+          <span key={i} className="flex items-center font-display text-2xl md:text-3xl text-muted whitespace-nowrap px-6">
             {t}
             <span className="ml-12 w-1.5 h-1.5 rounded-full bg-accent/70" />
           </span>
@@ -119,7 +120,10 @@ function Strip() {
 
 function Stats() {
   return (
-    <section>
+    <section className="pt-6">
+      <div className="page">
+        <SectionLabel index="02" title="Proof, in numbers" className="mb-4" />
+      </div>
       <div className="page grid grid-cols-2 md:grid-cols-4">
         {STATS.map((s, i) => (
           <Reveal
@@ -143,8 +147,9 @@ function Stats() {
 
 function Manifesto() {
   return (
-    <section className="py-28 md:py-40">
+    <section className="pt-24 pb-4 md:pt-36 md:pb-10">
       <div className="page">
+        <SectionLabel index="03" title="Why we exist" className="mb-12 md:mb-16" />
         <RevealWords
           className="display text-[34px] leading-[1.15] md:text-6xl md:leading-[1.08] max-w-5xl"
           text="Across Africa, businesses still run on paper, WhatsApp and memory. We build the systems that run them instead, and we keep those systems safe."
@@ -180,8 +185,8 @@ function Industries() {
   return (
     <section className="py-24 md:py-32">
       <div className="page">
+        <SectionLabel index="04" title="What we build" className="mb-10 md:mb-14" />
         <Reveal className="max-w-3xl">
-          <p className="eyebrow mb-4">What we build</p>
           <h2 className="display text-4xl md:text-[56px] leading-[1.08]">
             Built for clinics <Chip src="/work/orthoclinic-booking.webp" r="-5deg" />, schools{' '}
             <Chip src="/work/ledgered.webp" r="4deg" /> and restaurants <Chip src="/work/ember-and-bun.webp" r="-3deg" />{' '}
@@ -285,10 +290,13 @@ function Industries() {
 function CaseStudy() {
   return (
     <Sheet className="mx-3 md:mx-6 rounded-[36px] md:rounded-[48px] bg-sunken py-20 md:py-28">
+      <div className="page">
+        <SectionLabel index="05" title="Client story" className="mb-12 md:mb-16" />
+      </div>
       <div className="page grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-5 lg:order-2">
           <SectionHead
-            eyebrow="Client story · Cardiff, UK"
+            eyebrow="Horizon Interpreters · Cardiff, UK"
             title={
               <>
                 One inbox, 47 languages, <em>now on autopilot.</em>
@@ -321,7 +329,7 @@ function CaseStudy() {
 
             {TESTIMONIAL.quote && (
               <blockquote className="mt-8 border-l-2 border-accent pl-5">
-                <p className="display text-xl italic">“{TESTIMONIAL.quote}”</p>
+                <p className="display text-xl">“{TESTIMONIAL.quote}”</p>
                 <footer className="mt-3 text-sm text-muted">
                   {TESTIMONIAL.name}, {TESTIMONIAL.role}
                 </footer>
@@ -349,6 +357,9 @@ function CaseStudy() {
 function SecurityBand() {
   return (
     <Sheet className="mx-3 md:mx-6 mt-6 rounded-[36px] md:rounded-[48px] bg-inverse text-on-inverse py-20 md:py-28 overflow-hidden">
+      <div className="page">
+        <SectionLabel index="06" title="Security" className="mb-12 md:mb-16" />
+      </div>
       <div className="page grid grid-cols-1 md:grid-cols-12 gap-10 items-end">
         <Reveal className="md:col-span-7">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] opacity-60 mb-5 inline-flex items-center gap-2">
@@ -382,6 +393,7 @@ function Process() {
     <section className="py-24 md:py-32">
       <div className="page">
         <SectionHead
+          index="07"
           eyebrow="How we work"
           title={
             <>
@@ -389,8 +401,9 @@ function Process() {
             </>
           }
         />
-        <Reveal className="mt-14 h-px bg-transparent">
-          <div className="draw-line h-px bg-ink/40" />
+        <Reveal className="mt-14 relative h-px">
+          <div className="draw-line h-px bg-ink/30" />
+          <span className="travel" aria-hidden="true" />
         </Reveal>
         <ol className="grid grid-cols-1 md:grid-cols-5">
           {STEPS.map((s, i) => (
@@ -400,7 +413,8 @@ function Process() {
               delay={i * 90}
               className={`pt-6 pb-8 md:pr-6 ${i > 0 ? 'md:pl-6 md:border-l border-line' : ''} border-b md:border-b-0 border-line`}>
               <span className="text-xs text-faint tabular-nums">0{i + 1}</span>
-              <h3 className="display text-2xl mt-3">{s.title}</h3>
+              <ProcessArt step={i} />
+              <h3 className="display text-2xl mt-2">{s.title}</h3>
               <p className="text-sm text-muted mt-3 leading-relaxed">{s.desc}</p>
             </Reveal>
           ))}
@@ -416,7 +430,8 @@ function Closing() {
   return (
     <section className="pb-24 md:pb-32">
       <div className="page">
-        <Reveal className="rounded-[32px] bg-sunken px-6 py-16 md:px-16 md:py-24 text-center">
+        <SectionLabel index="08" title="Let’s talk" className="mb-10 md:mb-14" />
+        <Reveal className="rounded-[32px] bg-sunken grid-lines px-6 py-16 md:px-16 md:py-24 text-center">
           <h2 className="display text-4xl md:text-6xl max-w-3xl mx-auto">
             Tell us what eats your team’s week. <em>We’ll show you what it costs.</em>
           </h2>

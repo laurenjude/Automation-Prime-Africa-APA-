@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Reveal, PageHero, Sheet, RevealWords } from '../components/ui';
+import { Reveal, PageHero, Sheet, RevealWords, SectionLabel } from '../components/ui';
 import { CALENDLY } from '../data/site';
 
 const values = [
@@ -46,10 +46,11 @@ export default function About() {
 
       {/* Story */}
       <section className="py-20 md:py-28">
+        <div className="page">
+          <SectionLabel index="01" title="Our story" className="mb-12 md:mb-16" />
+        </div>
         <div className="page grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <Reveal className="lg:col-span-4">
-            <p className="eyebrow">Our story</p>
-          </Reveal>
+          <div className="lg:col-span-4" />
           <Reveal delay={100} className="lg:col-span-7 space-y-6 text-lg leading-relaxed text-muted">
             <RevealWords
               className="display text-3xl md:text-4xl leading-snug"
@@ -70,7 +71,7 @@ export default function About() {
               Fifteen production systems later, we are still building, still learning, and still getting better at
               turning manual chaos into automated clarity.
             </p>
-            <blockquote className="border-l-2 border-accent pl-5 display text-2xl italic text-ink">
+            <blockquote className="border-l-2 border-accent pl-5 display text-2xl text-ink">
               We would rather build and fail than sit and wonder what could have been.
             </blockquote>
           </Reveal>
@@ -80,9 +81,9 @@ export default function About() {
       {/* Values */}
       <Sheet className="mx-3 md:mx-6 rounded-[36px] md:rounded-[48px] bg-sunken py-20 md:py-28">
         <div className="page">
+          <SectionLabel index="02" title="What we believe" className="mb-10 md:mb-12" />
           <Reveal>
-            <p className="eyebrow">What we believe</p>
-            <h2 className="display text-4xl md:text-5xl mt-4">Three rules we don’t break.</h2>
+            <h2 className="display text-4xl md:text-5xl">Three rules we don’t break.</h2>
           </Reveal>
           <div className="mt-14 grid grid-cols-1 md:grid-cols-3 border-t border-line">
             {values.map((v, i) => (
@@ -102,9 +103,9 @@ export default function About() {
       {/* Team */}
       <section className="py-20 md:py-28">
         <div className="page">
+          <SectionLabel index="03" title="The team" className="mb-10 md:mb-12" />
           <Reveal>
-            <p className="eyebrow">The team</p>
-            <h2 className="display text-4xl md:text-5xl mt-4">The people behind the systems.</h2>
+            <h2 className="display text-4xl md:text-5xl">The people behind the systems.</h2>
           </Reveal>
           <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             {team.map((m, i) => (
@@ -125,7 +126,8 @@ export default function About() {
 
       <section className="pb-24 md:pb-32">
         <div className="page">
-          <Reveal className="rounded-[32px] bg-sunken px-6 py-16 md:p-20 text-center">
+          <SectionLabel index="04" title="Let’s talk" className="mb-10 md:mb-12" />
+          <Reveal className="rounded-[32px] bg-sunken grid-lines px-6 py-16 md:p-20 text-center">
             <h2 className="display text-4xl md:text-5xl max-w-2xl mx-auto">
               Ready to work <em>with us?</em>
             </h2>

@@ -3,7 +3,7 @@ import { NAV, SOCIALS, EMAIL_INFO, EMAIL_SUPPORT, CALENDLY } from '../data/site'
 
 export default function Footer() {
   return (
-    <footer className="mt-10 mx-3 md:mx-6 rounded-t-[36px] md:rounded-t-[48px] bg-sunken overflow-hidden">
+    <footer className="mt-10 mx-3 md:mx-6 rounded-t-[36px] md:rounded-t-[48px] bg-sunken grid-lines overflow-hidden">
       <div className="page pt-16 md:pt-20">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
           <div className="md:col-span-5">
@@ -67,9 +67,13 @@ export default function Footer() {
         {/* Oversized wordmark as the footer's closing image */}
         <p
           aria-hidden="true"
-          className="font-display text-ink/[0.07] leading-[0.8] tracking-[-0.04em] select-none whitespace-nowrap mt-8 -mb-[0.12em]"
-          style={{ fontSize: 'clamp(64px, 15.5vw, 210px)' }}>
-          Prime Africa
+          className="font-display text-ink/[0.08] leading-[0.82] tracking-[-0.045em] select-none mt-10 -mb-[0.1em]">
+          <span className="block md:inline whitespace-nowrap" style={{ fontSize: 'clamp(54px, 7.3vw, 108px)' }}>
+            Automation{' '}
+          </span>
+          <span className="block md:inline whitespace-nowrap" style={{ fontSize: 'clamp(54px, 7.3vw, 108px)' }}>
+            Prime Africa
+          </span>
         </p>
       </div>
     </footer>

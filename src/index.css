@@ -86,9 +86,11 @@
     line-height: 1.04;
   }
 
-  /* Emphasis is italic in the same ink. Gold is reserved for .accent-em (the hero). */
-  .display em {
-    @apply italic;
+  /* Emphasis is a heavier weight of the same serif, never italic. Gold only on .accent-em (the hero). */
+  .display em,
+  .display strong {
+    font-style: normal;
+    font-weight: 600;
   }
   .display em.accent-em {
     @apply text-accent;
@@ -564,4 +566,83 @@ html[data-nav='night'] .logo-chip { background: #F5F0E6; padding: 4px 8px; }
 header, header nav a, header button { transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease; }
 @media (max-width: 1023px) {
   .moon { width: 30px; height: 30px; top: 12vh; box-shadow: inset -7px -4px 0 0 rgb(0 0 0 / 0.12); }
+}
+
+/* ─────────────────────────  Grid, labels, process art  ───────────────────────── */
+
+/* Faint square grid, drawn in the current text colour so it works on any background */
+.grid-lines {
+  --g: color-mix(in srgb, currentColor 5.5%, transparent);
+  background-image:
+    linear-gradient(to right, var(--g) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--g) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: center top;
+}
+@media (max-width: 767px) {
+  .grid-lines { background-size: 48px 48px; }
+}
+.grid-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+          mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+
+/* Crosshair mark */
+.crosshair {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  opacity: 0.45;
+}
+.crosshair::before, .crosshair::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+.crosshair::before { left: 5px; top: 0; width: 1px; height: 11px; }
+.crosshair::after { top: 5px; left: 0; height: 1px; width: 11px; }
+
+/* Process illustrations: only animate once visible */
+.art { color: rgb(var(--ink)); }
+.art .stroke { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.art .soft { opacity: 0.25; }
+.art .good { stroke: rgb(var(--good)); }
+.art .fill-good { fill: rgb(var(--good)); }
+.art .draw { stroke-dasharray: 100; stroke-dashoffset: 100; }
+.is-visible .art .draw { animation: drawIn 1.2s cubic-bezier(0.65, 0, 0.35, 1) forwards; animation-delay: var(--d, 0s); }
+@keyframes drawIn { to { stroke-dashoffset: 0; } }
+
+.is-visible .art .scan { animation: scan 3.2s ease-in-out infinite; }
+@keyframes scan { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(34px, 12px); } 66% { transform: translate(12px, 24px); } }
+
+.is-visible .art .flow { animation: flow 2.4s ease-in-out infinite; }
+@keyframes flow {
+  0% { offset-distance: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+.art .tick { opacity: 0; transform: scale(0.4); transform-box: fill-box; transform-origin: center; }
+.is-visible .art .tick { animation: tick 3.6s cubic-bezier(0.36, -0.35, 0.3, 1.6) infinite; animation-delay: var(--d, 0s); }
+@keyframes tick { 0%, 8% { opacity: 0; transform: scale(0.4); } 16%, 80% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; } }
+
+.art .knob { transform-box: fill-box; }
+.is-visible .art .knob { animation: knob 3.2s cubic-bezier(0.36, -0.35, 0.3, 1.3) infinite; }
+@keyframes knob { 0%, 20% { transform: translateX(0); } 40%, 85% { transform: translateX(26px); } 100% { transform: translateX(0); } }
+.is-visible .art .track { animation: track 3.2s ease infinite; }
+@keyframes track { 0%, 20% { fill: transparent; } 40%, 85% { fill: rgb(var(--good) / 0.18); } 100% { fill: transparent; } }
+.is-visible .art .live { animation: live 3.2s ease infinite; }
+@keyframes live { 0%, 30% { opacity: 0; } 45%, 85% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Dot that travels along the process line */
+.travel { position: absolute; top: -3px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--accent)); opacity: 0; }
+.is-visible .travel { animation: travel 6s cubic-bezier(0.65, 0, 0.35, 1) 1.6s infinite; }
+@keyframes travel { 0% { left: 0; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { left: calc(100% - 7px); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .art .draw { stroke-dashoffset: 0 !important; animation: none !important; }
+  .art .scan, .art .flow, .art .knob, .art .track, .art .live, .travel { animation: none !important; }
+  .art .tick { opacity: 1 !important; transform: none !important; animation: none !important; }
 }

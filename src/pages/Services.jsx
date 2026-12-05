@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Reveal, Frame, PageHero, ExternalLink } from '../components/ui';
+import { Reveal, Frame, PageHero, ExternalLink, SectionLabel } from '../components/ui';
 import { CALENDLY } from '../data/site';
 
 const services = [
@@ -80,11 +80,12 @@ const alsoBuilt = [
 function Service({ s, index }) {
   return (
     <article className="py-16 md:py-24">
+      <div className="page">
+        <SectionLabel index={`0${index + 1}`} title={s.for} className="mb-10 md:mb-12" />
+      </div>
       <div className="page grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
         <Reveal className="lg:col-span-5">
-          <p className="text-xs text-faint tabular-nums">0{index + 1}</p>
-          <h2 className="display text-4xl md:text-5xl mt-3">{s.title}</h2>
-          <p className="text-sm text-muted mt-3">{s.for}</p>
+          <h2 className="display text-4xl md:text-5xl">{s.title}</h2>
 
           <p className="eyebrow mt-10">The problem</p>
           <p className="mt-2 leading-relaxed">{s.problem}</p>
@@ -145,9 +146,9 @@ export default function Services() {
 
       <section className="py-20 md:py-28">
         <div className="page">
+          <SectionLabel index="05" title="Also from APA" className="mb-10 md:mb-12" />
           <Reveal>
-            <p className="eyebrow">Also from APA</p>
-            <h2 className="display text-4xl md:text-5xl mt-4">Beyond the four systems.</h2>
+            <h2 className="display text-4xl md:text-5xl">Beyond the four systems.</h2>
           </Reveal>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
             {alsoBuilt.map((a, i) => (

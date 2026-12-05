@@ -145,7 +145,7 @@ export default function NightShift() {
 
   return (
     <section ref={sectionRef} className="relative" style={{ height: `${STEPS.length * 85 + 100}vh` }} aria-label="A night shift with APA">
-      <div ref={stageRef} className="night-stage sticky top-0 h-[100svh] overflow-hidden" data-sky="day">
+      <div ref={stageRef} className="night-stage grid-lines sticky top-0 h-[100svh] overflow-hidden" data-sky="day">
         {/* Sky */}
         <div ref={starsRef} className="absolute inset-0 pointer-events-none" style={{ opacity: 0 }} aria-hidden="true">
           {stars.map((s, i) => (
@@ -162,7 +162,7 @@ export default function NightShift() {
         <div className="page relative h-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 content-center items-center pt-20 pb-8">
           {/* Story text */}
           <div className="lg:col-span-6 night-text">
-            <p className="eyebrow night-dim">A night shift with APA</p>
+            <p className="eyebrow night-dim"><span className="tabular-nums mr-3 opacity-70">01</span>A night shift with APA</p>
             <p className="font-display mt-3 lg:mt-6 leading-none tracking-[-0.03em] tabular-nums" aria-hidden="true">
               <span ref={clockRef} className="text-[64px] sm:text-[96px] lg:text-[140px]">
                 8:30

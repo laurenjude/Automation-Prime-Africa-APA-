@@ -70,13 +70,30 @@ export function Frame({ src, alt, label, className = '', eager = false }) {
   );
 }
 
-export function SectionHead({ eyebrow, title, lede, center = false, className = '' }) {
+/** Numbered signpost for a section: number, name, then a line that draws across. */
+export function SectionLabel({ index, title, className = '' }) {
   return (
-    <Reveal className={`${center ? 'text-center mx-auto' : ''} max-w-2xl ${className}`}>
-      {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
-      <h2 className="display text-4xl md:text-5xl">{title}</h2>
-      {lede && <p className={`lede mt-5 ${center ? 'mx-auto' : ''}`}>{lede}</p>}
+    <Reveal className={`flex items-center gap-4 ${className}`}>
+      <span className="text-xs tabular-nums opacity-60">{index}</span>
+      <span className="text-[11px] font-semibold uppercase tracking-[0.18em]">{title}</span>
+      <span className="relative flex-1 h-px" aria-hidden="true">
+        <span className="draw-line absolute inset-0 bg-current opacity-20" />
+      </span>
+      <span className="crosshair" aria-hidden="true" />
     </Reveal>
+  );
+}
+
+export function SectionHead({ index, eyebrow, title, lede, className = '' }) {
+  return (
+    <div className={className}>
+      {index ? <SectionLabel index={index} title={eyebrow} className="mb-10 md:mb-14" /> : null}
+      <Reveal className="max-w-3xl">
+        {!index && eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
+        <h2 className="display text-4xl md:text-[56px] md:leading-[1.06]">{title}</h2>
+        {lede && <p className="lede mt-5">{lede}</p>}
+      </Reveal>
+    </div>
   );
 }
 
@@ -99,6 +116,7 @@ export function Sky({ fadeTo = 'dusk' }) {
       <div className="blob b1" />
       <div className="blob b2" />
       <div className="blob b3" />
+      <div className="absolute inset-0 grid-lines grid-fade text-ink" />
       {fadeTo === 'bg' && (
         <div className="absolute inset-x-0 bottom-0 h-1/2" style={{ background: 'linear-gradient(to bottom, transparent, rgb(var(--bg)))' }} />
       )}
@@ -188,7 +206,7 @@ export function Sheet({ as: Tag = 'section', className = '', children, ...rest }
   return (
     <Tag
       ref={ref}
-      className={`sheet ${className}`}
+      className={`sheet grid-lines ${className}`}
       style={{ transform: `translateY(${(1 - e) * 60}px) scale(${0.94 + e * 0.06})` }}
       {...rest}>
       {children}
