@@ -1,11 +1,14 @@
 import { useState } from 'react';
+import LiveFeed from '../components/LiveFeed';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
-import { Reveal, Frame, SectionHead, ExternalLink } from '../components/ui';
+import { Reveal, Frame, SectionHead, ExternalLink, HoverTilt } from '../components/ui';
 import AnimatedCounter from '../components/AnimatedCounter';
 import { INDUSTRIES, STATS, STEPS, TESTIMONIAL, CALENDLY } from '../data/site';
 
 /* ── Hero ─────────────────────────────────────────────────────────── */
+
+const ORBIT = ['Calls', 'WhatsApp', 'Bookings', 'Invoices', 'Leads', 'Reminders', 'Payroll', 'Security'];
 
 function Hero() {
   const navigate = useNavigate();
@@ -17,23 +20,24 @@ function Hero() {
   };
 
   return (
-    <section className="pt-32 md:pt-40 pb-16 md:pb-24">
-      <div className="page grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-        <div className="lg:col-span-6">
+    <section className="relative pt-32 md:pt-40 pb-16 md:pb-24 overflow-hidden">
+      <div className="page grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center">
+        <div className="lg:col-span-6 relative z-10">
           <p className="eyebrow mb-6 hero-in">AI automation &amp; cybersecurity · Lagos</p>
-          <h1
-            className="display text-[44px] leading-[1.02] sm:text-6xl lg:text-[68px] hero-in"
-            style={{ animationDelay: '80ms' }}>
-            Missed calls. Lost leads. Unpaid fees. <em className="accent-em">Caught while you sleep.</em>
+          <h1 className="display text-[44px] leading-[1.04] sm:text-6xl lg:text-[68px]">
+            <span className="h-line" style={{ '--d': '0.15s' }}>Missed calls.</span>{' '}
+            <span className="h-line" style={{ '--d': '0.45s' }}>Lost leads.</span>{' '}
+            <span className="h-line" style={{ '--d': '0.75s' }}>Unpaid fees.</span>{' '}
+            <em className="accent-em h-caught">Caught while you sleep.</em>
           </h1>
-          <p className="lede mt-6 max-w-lg hero-in" style={{ animationDelay: '160ms' }}>
+          <p className="lede mt-6 max-w-lg hero-in" style={{ animationDelay: '3.1s' }}>
             AI automation and cybersecurity for African businesses. Built, tested and protected by one team.
           </p>
 
           <form
             onSubmit={submit}
             className="mt-9 max-w-lg card p-2 pl-5 flex items-center gap-2 shadow-[0_20px_40px_-30px_rgb(var(--ink)/0.5)] hero-in"
-            style={{ animationDelay: '240ms' }}>
+            style={{ animationDelay: '3.25s' }}>
             <label htmlFor="idea" className="sr-only">
               What would you like to automate?
             </label>
@@ -49,32 +53,26 @@ function Hero() {
               <ArrowRight size={16} aria-hidden="true" />
             </button>
           </form>
-          <p className="mt-4 text-sm text-muted hero-in" style={{ animationDelay: '300ms' }}>
+          <p className="mt-4 text-sm text-muted hero-in" style={{ animationDelay: '3.35s' }}>
             Or <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="link-underline">book a free 30-minute call</a>.
           </p>
         </div>
 
-        {/* Stage: real systems we have shipped */}
-        <div className="lg:col-span-6 hero-in" style={{ animationDelay: '200ms' }}>
-          <div className="relative rounded-[28px] bg-sunken p-5 sm:p-8 pb-24 sm:pb-28">
-            <p className="inline-flex items-center gap-2 text-xs text-muted mb-4">
-              <span className="status-dot" aria-hidden="true" />
-              Real systems we’ve built, running today
-            </p>
-            <Frame
-              src="/work/orthoclinic-dashboard.webp"
-              alt="OrthoClinic Pro dashboard, a live clinic management system built by APA"
-              label="OrthoClinic Pro · staff dashboard"
-              eager
-            />
-            <div className="absolute -bottom-8 right-4 sm:right-8 w-[56%]">
-              <Frame
-                src="/work/ledgered.webp"
-                alt="LedgerEd school finance platform"
-                label="LedgerEd · school finance"
-                eager
-              />
-            </div>
+        {/* A night shift, handled: the systems at work */}
+        <div className="lg:col-span-6 relative flex justify-center pt-4 sm:pt-20 lg:pt-0 hero-in" style={{ animationDelay: '0.4s' }}>
+          <div className="hidden sm:block lg:hidden xl:block orbit [--size:600px] xl:[--size:680px]" aria-hidden="true">
+            {ORBIT.map((label, i) => (
+              <span key={label} className="orbit-chip" style={{ '--a': `${(360 / ORBIT.length) * i}deg` }}>
+                <span className="items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted shadow-sm whitespace-nowrap">
+                  <span className="w-1.5 h-1.5 rounded-full bg-good" />
+                  {label}
+                </span>
+              </span>
+            ))}
+          </div>
+          <div className="hidden sm:block orbit [--size:440px] lg:[--size:460px] xl:[--size:520px]" style={{ animationDuration: '90s', animationDirection: 'reverse', opacity: 0.6 }} aria-hidden="true" />
+          <div className="relative z-10 w-full">
+            <LiveFeed />
           </div>
         </div>
       </div>
@@ -82,11 +80,34 @@ function Hero() {
   );
 }
 
+/* ── Moving strip of what we automate ─────────────────────────────── */
+
+const STRIP = [
+  'Clinic bookings', 'School fees', 'Restaurant calls', 'Interpreter jobs', 'Legal deadlines',
+  'Solar leads', 'Security training', 'Invoices', 'WhatsApp replies', 'Morning briefings',
+];
+
+function Strip() {
+  const row = [...STRIP, ...STRIP];
+  return (
+    <div className="marquee-wrap border-y border-line overflow-hidden py-5" aria-hidden="true">
+      <div className="marquee">
+        {row.map((t, i) => (
+          <span key={i} className="flex items-center font-display italic text-2xl md:text-3xl text-muted whitespace-nowrap px-6">
+            {t}
+            <span className="ml-12 w-1.5 h-1.5 rounded-full bg-accent/70" />
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /* ── Proof strip ──────────────────────────────────────────────────── */
 
 function Stats() {
   return (
-    <section className="border-y border-line">
+    <section className="border-b border-line">
       <div className="page grid grid-cols-2 md:grid-cols-4">
         {STATS.map((s, i) => (
           <Reveal
@@ -108,28 +129,45 @@ function Stats() {
 
 /* ── Industries (tabbed) ──────────────────────────────────────────── */
 
+const TAB_MS = 7000;
+
+function Chip({ src, r }) {
+  return (
+    <span className="inline-chip" style={{ '--r': r }} aria-hidden="true">
+      <img src={src} alt="" loading="lazy" />
+    </span>
+  );
+}
+
 function Industries() {
   const [active, setActive] = useState(INDUSTRIES[0].key);
+  const [auto, setAuto] = useState(true);
+  const [hovering, setHovering] = useState(false);
   const item = INDUSTRIES.find((i) => i.key === active);
+
+  const next = () => {
+    const idx = INDUSTRIES.findIndex((i) => i.key === active);
+    setActive(INDUSTRIES[(idx + 1) % INDUSTRIES.length].key);
+  };
 
   return (
     <section className="py-24 md:py-32">
       <div className="page">
-        <SectionHead
-          eyebrow="What we build"
-          title={
-            <>
-              Built for the way your business <em>actually</em> runs.
-            </>
-          }
-          lede="Every system starts from a real problem in a real industry. Pick yours."
-        />
+        <Reveal className="max-w-3xl">
+          <p className="eyebrow mb-4">What we build</p>
+          <h2 className="display text-4xl md:text-[56px] leading-[1.08]">
+            Built for clinics <Chip src="/work/orthoclinic-booking.webp" r="-5deg" />, schools{' '}
+            <Chip src="/work/ledgered.webp" r="4deg" /> and restaurants <Chip src="/work/ember-and-bun.webp" r="-3deg" />{' '}
+            that can’t afford to <em>sleep.</em>
+          </h2>
+          <p className="lede mt-5">Every system starts from a real problem in a real industry. Pick yours.</p>
+        </Reveal>
 
         <Reveal className="mt-12">
           <div
             role="tablist"
             aria-label="Industries"
-            className="flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5 md:mx-0 md:px-0 md:flex-wrap">
+            className={`flex gap-2 overflow-x-auto no-scrollbar -mx-5 px-5 md:mx-0 md:px-0 md:flex-wrap ${hovering ? 'tabs-paused' : ''}`}>
             {INDUSTRIES.map((i) => (
               <button
                 key={i.key}
@@ -137,13 +175,19 @@ function Industries() {
                 id={`tab-${i.key}`}
                 aria-selected={active === i.key}
                 aria-controls={`panel-${i.key}`}
-                onClick={() => setActive(i.key)}
-                className={`shrink-0 rounded-full px-4 py-2 text-sm border transition-colors ${
+                onClick={() => {
+                  setActive(i.key);
+                  setAuto(false);
+                }}
+                className={`relative overflow-hidden shrink-0 rounded-full px-4 py-2 text-sm border transition-colors ${
                   active === i.key
                     ? 'bg-inverse text-on-inverse border-inverse'
                     : 'border-line text-muted hover:text-ink hover:border-ink'
                 }`}>
-                {i.tab}
+                {auto && active === i.key && (
+                  <span key={active} className="tab-progress" style={{ '--dur': `${TAB_MS}ms` }} onAnimationEnd={next} aria-hidden="true" />
+                )}
+                <span className="relative">{i.tab}</span>
               </button>
             ))}
           </div>
@@ -154,6 +198,8 @@ function Industries() {
           role="tabpanel"
           id={`panel-${item.key}`}
           aria-labelledby={`tab-${item.key}`}
+          onMouseEnter={() => setHovering(true)}
+          onMouseLeave={() => setHovering(false)}
           className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center hero-in"
           style={{ animationDuration: '0.5s' }}>
           <div className="lg:col-span-5">
@@ -179,7 +225,7 @@ function Industries() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-[28px] bg-sunken p-5 sm:p-8">
+            <HoverTilt className="rounded-[28px] bg-sunken p-5 sm:p-8">
               {item.image ? (
                 <Frame src={item.image} alt={item.imageAlt} label={item.system} />
               ) : (
@@ -199,7 +245,7 @@ function Industries() {
                   </div>
                 </div>
               )}
-            </div>
+            </HoverTilt>
           </div>
         </div>
       </div>
@@ -261,7 +307,7 @@ function CaseStudy() {
           </Reveal>
         </div>
 
-        <Reveal className="lg:col-span-7 lg:order-1">
+        <Reveal variant="tilt" className="lg:col-span-7 lg:order-1">
           <div className="rounded-[28px] bg-sunken p-5 sm:p-8">
             <Frame src="/work/horizon.webp" alt="Horizon Interpreters website built by APA" label="horizoninterpreters.uk" />
           </div>
@@ -316,7 +362,10 @@ function Process() {
             </>
           }
         />
-        <ol className="mt-14 grid grid-cols-1 md:grid-cols-5 border-t border-line">
+        <Reveal className="mt-14 h-px bg-transparent">
+          <div className="draw-line h-px bg-ink/40" />
+        </Reveal>
+        <ol className="grid grid-cols-1 md:grid-cols-5">
           {STEPS.map((s, i) => (
             <Reveal
               as="li"
@@ -366,6 +415,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Strip />
       <Stats />
       <Industries />
       <CaseStudy />

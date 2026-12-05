@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
 /** Fades children in once they scroll into view. `delay` staggers groups. */
-export function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...rest }) {
+export function Reveal({ as: Tag = 'div', delay = 0, variant = 'fade', className = '', children, ...rest }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
@@ -29,7 +29,7 @@ export function Reveal({ as: Tag = 'div', delay = 0, className = '', children, .
   return (
     <Tag
       ref={ref}
-      className={`reveal ${visible ? 'is-visible' : ''} ${className}`}
+      className={`${variant === 'tilt' ? 'tilt-in' : 'reveal'} ${visible ? 'is-visible' : ''} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
       {...rest}>
       {children}
@@ -105,5 +105,30 @@ export function PageHero({ eyebrow, title, lede }) {
         )}
       </div>
     </section>
+  );
+}
+
+/** Tilts its child gently toward the cursor on devices with a mouse. */
+export function HoverTilt({ children, className = '', max = 5 }) {
+  const ref = useRef(null);
+  const fine = typeof window !== 'undefined' && window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
+  const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (!fine || reduced) return <div className={className}>{children}</div>;
+  const move = (e) => {
+    const el = ref.current;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.setProperty('--ry', `${(x * max).toFixed(2)}deg`);
+    el.style.setProperty('--rx', `${(-y * max).toFixed(2)}deg`);
+  };
+  const leave = () => {
+    ref.current.style.setProperty('--ry', '0deg');
+    ref.current.style.setProperty('--rx', '0deg');
+  };
+  return (
+    <div ref={ref} onMouseMove={move} onMouseLeave={leave} className={`hover-tilt ${className}`}>
+      {children}
+    </div>
   );
 }

@@ -181,3 +181,163 @@
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ─────────────────────────  Motion layer  ───────────────────────── */
+
+/* Hero headline: each problem appears, then gets struck out as it is "caught" */
+.h-line {
+  display: inline-block;
+  position: relative;
+  opacity: 0;
+  animation: lineIn 0.7s cubic-bezier(0.36, -0.35, 0.3, 1) forwards, inkFade 0.5s ease forwards;
+  animation-delay: var(--d), calc(var(--d) + 1.9s);
+}
+.h-line::after {
+  content: '';
+  position: absolute;
+  left: -0.04em;
+  right: -0.04em;
+  top: 54%;
+  height: 0.07em;
+  border-radius: 99px;
+  background: rgb(var(--ink) / 0.75);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: strike 0.55s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: calc(var(--d) + 1.9s);
+}
+.h-caught {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(8px);
+  animation: caughtIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 2.75s forwards;
+}
+@keyframes lineIn {
+  0% { opacity: 0; transform: translateY(0.5em); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes inkFade { to { color: rgb(var(--faint)); } }
+@keyframes strike { to { transform: scaleX(1); } }
+@keyframes caughtIn {
+  0% { opacity: 0; filter: blur(8px); transform: translateY(0.3em) scaleY(1.1); }
+  100% { opacity: 1; filter: blur(0); transform: none; }
+}
+
+/* Live feed */
+.feed-item {
+  transition: top 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+  animation: feedIn 0.7s cubic-bezier(0.36, -0.35, 0.3, 1) both;
+}
+@keyframes feedIn {
+  0% { opacity: 0; transform: translateY(-18px) scale(0.97); filter: blur(4px); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+.feed-working::after {
+  content: '';
+  display: inline-block;
+  width: 1.2em;
+  text-align: left;
+  animation: dots 1.1s steps(4) infinite;
+}
+@keyframes dots {
+  0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; }
+}
+.feed-card {
+  box-shadow: 0 40px 80px -40px rgb(var(--ink) / 0.45);
+}
+
+/* Orbit of tasks around the feed (Skydive-style) */
+.orbit {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  border-radius: 50%;
+  border: 1px dashed rgb(var(--line));
+  animation: spin 70s linear infinite;
+  pointer-events: none;
+}
+.orbit-chip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: rotate(var(--a)) translateY(calc(var(--size) / -2)) rotate(calc(var(--a) * -1));
+}
+.orbit-chip > span {
+  display: inline-flex;
+  animation: spin 70s linear infinite reverse;
+  translate: -50% -50%;
+}
+@keyframes spin { to { rotate: 360deg; } }
+
+/* Industry marquee */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.marquee-wrap:hover .marquee { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Screenshots tilt up into place as they scroll in (Moto Card feel) */
+.tilt-in {
+  opacity: 0;
+  transform: perspective(1400px) rotateX(16deg) translateY(48px) scale(0.96);
+  transform-origin: 50% 100%;
+  transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tilt-in.is-visible { opacity: 1; transform: none; }
+
+/* Hover tilt that follows the cursor */
+.hover-tilt {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  will-change: transform;
+}
+
+/* Tab auto-advance progress */
+.tab-progress {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(var(--on-inverse) / 0.16);
+  transform-origin: left;
+  animation: tabFill var(--dur) linear forwards;
+}
+.tabs-paused .tab-progress { animation-play-state: paused; }
+@keyframes tabFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Inline picture chips inside headings (Neel Saswade feel) */
+.inline-chip {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1.55em;
+  height: 1em;
+  margin: -0.15em 0.06em 0 0.12em;
+  border-radius: 0.22em;
+  overflow: hidden;
+  border: 1px solid rgb(var(--line));
+  box-shadow: 0 8px 18px -10px rgb(var(--ink) / 0.5);
+  rotate: var(--r, -4deg);
+  transition: rotate 0.4s cubic-bezier(0.36, -0.35, 0.3, 1), scale 0.4s ease;
+}
+.inline-chip:hover { rotate: 0deg; scale: 1.15; }
+.inline-chip img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+/* Process line draws across */
+.draw-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.is-visible .draw-line, .draw-line.is-visible { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .h-line, .h-caught { opacity: 1 !important; animation: none !important; filter: none !important; }
+  .h-line::after { animation: none !important; }
+  .orbit, .orbit-chip > span, .marquee, .feed-item, .tab-progress { animation: none !important; }
+  .tilt-in { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .hover-tilt { transform: none !important; }
+  .draw-line { transform: none !important; transition: none !important; }
+}

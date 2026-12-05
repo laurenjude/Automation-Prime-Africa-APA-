@@ -111,7 +111,7 @@ function Service({ s, index }) {
           )}
         </Reveal>
 
-        <Reveal delay={120} className="lg:col-span-7">
+        <Reveal variant="tilt" delay={120} className="lg:col-span-7">
           {s.image && (
             <div className="rounded-[28px] bg-sunken p-5 sm:p-8 mb-6">
               <Frame src={s.image} alt={s.imageAlt} label={s.title} />
