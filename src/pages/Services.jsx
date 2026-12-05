@@ -14,7 +14,6 @@ const services = [
       { value: '₦80K–200K', label: 'Monthly savings' },
       { value: '1–3 wks', label: 'Setup time' },
     ],
-    price: '$1,000 – $3,000',
     image: '/work/ember-and-bun.webp',
     imageAlt: 'Ember & Bun demo site with the AI Voice Concierge',
     demo: { label: 'Call the demo agent', href: 'https://ember-and-bun-gules.vercel.app/' },
@@ -30,7 +29,6 @@ const services = [
       { value: '5 + 1', label: 'Automated workflows' },
       { value: '2–3 wks', label: 'Setup time' },
     ],
-    price: '$1,500 – $3,000',
     image: '/work/orthoclinic-booking.webp',
     imageAlt: 'OrthoClinic Pro public booking page',
     demo: { label: 'Try patient booking', href: 'https://the-clinic-black.vercel.app/book' },
@@ -46,7 +44,6 @@ const services = [
       { value: '24h + 72h', label: 'Auto follow-up' },
       { value: '1–2 wks', label: 'Setup time' },
     ],
-    price: '$500 – $1,500',
   },
   {
     title: 'LegalFlow AI',
@@ -59,7 +56,6 @@ const services = [
       { value: 'Full', label: 'Web dashboard' },
       { value: '3–6 wks', label: 'Setup time' },
     ],
-    price: '$3,000 – $10,000',
   },
 ];
 
@@ -95,14 +91,13 @@ function Service({ s, index }) {
           <p className="eyebrow mt-7">What we build</p>
           <p className="mt-2 leading-relaxed text-muted">{s.solution}</p>
 
-          <div className="mt-9 flex flex-wrap items-end gap-x-8 gap-y-5">
-            <div>
-              <p className="text-xs text-muted">Investment</p>
-              <p className="display text-3xl mt-1">{s.price}</p>
-            </div>
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Link to="/contact" className="btn-primary">
               Request a demo
             </Link>
+            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="link-underline text-sm">
+              Or book a free call
+            </a>
           </div>
           {s.demo && (
             <p className="mt-5">
@@ -135,7 +130,7 @@ export default function Services() {
   return (
     <>
       <PageHero
-        eyebrow="Services & pricing"
+        eyebrow="Services"
         title={
           <>
             Systems that do the work your team <em>shouldn’t have to.</em>

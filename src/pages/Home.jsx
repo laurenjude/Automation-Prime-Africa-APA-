@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import LiveFeed from '../components/LiveFeed';
+import NightShift from '../components/NightShift';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { Reveal, Frame, SectionHead, ExternalLink, HoverTilt } from '../components/ui';
@@ -23,15 +24,14 @@ function Hero() {
     <section className="relative pt-32 md:pt-40 pb-16 md:pb-24 overflow-hidden">
       <div className="page grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center">
         <div className="lg:col-span-6 relative z-10">
-          <p className="eyebrow mb-6 hero-in">AI automation &amp; cybersecurity · Lagos</p>
           <h1 className="display text-[44px] leading-[1.04] sm:text-6xl lg:text-[68px]">
             <span className="h-line" style={{ '--d': '0.15s' }}>Missed calls.</span>{' '}
             <span className="h-line" style={{ '--d': '0.45s' }}>Lost leads.</span>{' '}
             <span className="h-line" style={{ '--d': '0.75s' }}>Unpaid fees.</span>{' '}
             <em className="accent-em h-caught">Caught while you sleep.</em>
           </h1>
-          <p className="lede mt-6 max-w-lg hero-in" style={{ animationDelay: '3.1s' }}>
-            AI automation and cybersecurity for African businesses. Built, tested and protected by one team.
+          <p className="lede mt-6 max-w-md hero-in" style={{ animationDelay: '3.1s' }}>
+            AI automation and cybersecurity for African businesses.
           </p>
 
           <form
@@ -59,8 +59,8 @@ function Hero() {
         </div>
 
         {/* A night shift, handled: the systems at work */}
-        <div className="lg:col-span-6 relative flex justify-center pt-4 sm:pt-20 lg:pt-0 hero-in" style={{ animationDelay: '0.4s' }}>
-          <div className="hidden sm:block lg:hidden xl:block orbit [--size:600px] xl:[--size:680px]" aria-hidden="true">
+        <div className="lg:col-span-6 relative flex justify-center pt-16 pb-12 sm:pt-20 sm:pb-0 lg:pt-0 hero-in" style={{ animationDelay: '0.4s' }}>
+          <div className="block lg:hidden xl:block orbit [--size:560px] sm:[--size:600px] xl:[--size:680px]" aria-hidden="true">
             {ORBIT.map((label, i) => (
               <span key={label} className="orbit-chip" style={{ '--a': `${(360 / ORBIT.length) * i}deg` }}>
                 <span className="items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted shadow-sm whitespace-nowrap">
@@ -70,7 +70,7 @@ function Hero() {
               </span>
             ))}
           </div>
-          <div className="hidden sm:block orbit [--size:440px] lg:[--size:460px] xl:[--size:520px]" style={{ animationDuration: '90s', animationDirection: 'reverse', opacity: 0.6 }} aria-hidden="true" />
+          <div className="block orbit [--size:420px] sm:[--size:440px] lg:[--size:460px] xl:[--size:520px]" style={{ animationDuration: '90s', animationDirection: 'reverse', opacity: 0.6 }} aria-hidden="true" />
           <div className="relative z-10 w-full">
             <LiveFeed />
           </div>
@@ -219,7 +219,7 @@ function Industries() {
                 </ExternalLink>
               ))}
               <Link to="/services" className="link-underline">
-                Pricing &amp; details
+                How it works
               </Link>
             </div>
           </div>
@@ -402,7 +402,7 @@ function Closing() {
               Book a free call
             </a>
             <Link to="/services" className="btn-ghost px-7 py-3.5">
-              See services &amp; pricing
+              See our services
             </Link>
           </div>
         </Reveal>
@@ -416,6 +416,7 @@ export default function Home() {
     <>
       <Hero />
       <Strip />
+      <NightShift />
       <Stats />
       <Industries />
       <CaseStudy />

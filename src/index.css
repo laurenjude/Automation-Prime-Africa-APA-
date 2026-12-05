@@ -341,3 +341,127 @@
   .hover-tilt { transform: none !important; }
   .draw-line { transform: none !important; transition: none !important; }
 }
+
+/* ─────────────────────────  Night shift scroll story  ───────────────────────── */
+.night-stage { color: rgb(28 26 23); transition: color 0.6s ease; }
+.night-stage[data-sky='night'] { color: rgb(240 235 226); }
+.night-dim { opacity: 0.62; }
+.night-bar { background: currentColor; }
+.night-stage .eyebrow { color: inherit; }
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+@keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+
+.moon {
+  position: absolute;
+  top: 24vh;
+  left: 0;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #efe8da;
+  box-shadow: inset -12px -6px 0 0 rgb(0 0 0 / 0.12);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.dawn {
+  position: absolute;
+  inset: auto -10% -40% -10%;
+  height: 80%;
+  background: radial-gradient(60% 60% at 50% 100%, rgb(244 196 132 / 0.75), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.phone {
+  position: relative;
+  width: min(270px, 68vw);
+  height: min(540px, 52svh);
+  border-radius: 40px;
+  background: #fbf8f2;
+  color: rgb(28 26 23);
+  border: 8px solid #1c1a17;
+  box-shadow: 0 50px 90px -40px rgb(0 0 0 / 0.6);
+  overflow: hidden;
+}
+.phone-notch {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 74px;
+  height: 20px;
+  translate: -50% 0;
+  border-radius: 99px;
+  background: #1c1a17;
+}
+.phone-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid rgb(223 214 198);
+  animation: rowIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.phone-ico {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(46 122 88 / 0.1);
+  color: rgb(46 122 88);
+  flex-shrink: 0;
+}
+@keyframes rowIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+/* Current event pops out of the phone screen (Gaia move) */
+.lift-card {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  width: min(330px, 84vw);
+  translate: -50% 0;
+  padding: 16px 18px 16px;
+  border-radius: 20px;
+  background: #fffdf8;
+  color: rgb(28 26 23);
+  border: 1px solid rgb(223 214 198);
+  box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.55);
+  animation: liftOut 0.75s cubic-bezier(0.36, -0.35, 0.3, 1.25) both;
+}
+@media (min-width: 1024px) {
+  .lift-card { translate: -78% 0; }
+}
+.lift-tag {
+  position: absolute;
+  top: -10px;
+  right: 14px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgb(46 122 88);
+  color: #fff;
+  animation: tagPop 0.4s cubic-bezier(0.36, -0.35, 0.3, 1.6) 0.45s both;
+}
+@keyframes liftOut {
+  0% { opacity: 0; transform: translateY(40px) scale(0.86); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: none; }
+}
+@keyframes tagPop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+
+.ns-caption { animation: capIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes capIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .star, .phone-row, .lift-card, .lift-tag, .ns-caption { animation: none !important; }
+}

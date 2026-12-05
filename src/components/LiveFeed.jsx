@@ -5,9 +5,9 @@ import { PhoneCall, Sun, CalendarCheck, ShieldCheck, Wallet, Sunrise, Moon } fro
 const EVENTS = [
   { time: '11:42 PM', icon: PhoneCall, title: 'Missed call, restaurant', result: 'AI Concierge answered. Table for 4 booked, Saturday 8 PM.', tag: 'Booked' },
   { time: '12:15 AM', icon: Sun, title: 'Solar lead from Lekki', result: 'Savings estimate sent on WhatsApp in 8 seconds.', tag: 'Replied' },
-  { time: '01:03 AM', icon: CalendarCheck, title: 'Patient wants to reschedule', result: 'New slot confirmed. Clinic diary updated.', tag: 'Updated' },
+  { time: '01:03 AM', icon: CalendarCheck, title: 'Patient reschedules', result: 'New slot confirmed. Clinic diary updated.', tag: 'Updated' },
   { time: '03:27 AM', icon: ShieldCheck, title: 'Unusual login attempt', result: 'Blocked. Security team alerted, account locked.', tag: 'Blocked' },
-  { time: '06:30 AM', icon: Wallet, title: 'School fee paid, ₦85,000', result: 'Receipt issued and logged with two signatures.', tag: 'Receipted' },
+  { time: '06:30 AM', icon: Wallet, title: 'Fees paid, ₦85,000', result: 'Receipt issued and logged with two signatures.', tag: 'Receipted' },
   { time: '07:00 AM', icon: Sunrise, title: 'Morning briefing', result: 'Overnight summary sent to the owner’s phone.', tag: 'Sent' },
 ];
 

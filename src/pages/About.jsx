@@ -18,9 +18,9 @@ const values = [
 ];
 
 const team = [
-  { name: 'Lauren Jude', role: 'Technical Lead', description: 'Architect behind every system APA delivers.' },
+  { name: 'Lauren Jude', role: 'Founder & Technical Lead', description: 'Architect behind every system APA delivers.' },
   { name: 'Michael Aighobahi', role: 'Sales Lead', description: 'Turns conversations into signed agreements.' },
-  { name: 'Caleb Andrew', role: 'Marketing Lead', description: 'Builds the brand that opens doors.' },
+  { name: 'Caleb Andrew', role: 'Cybersecurity Team Lead', description: 'Leads our security team and the APA Security Lab.' },
   { name: 'Adun Samuel', role: 'Operations Lead', description: 'Keeps every project running on schedule.' },
   { name: 'Robert Rocha', role: 'Strategy Lead', description: 'Points the company in the right direction.' },
 ];
@@ -62,8 +62,8 @@ export default function About() {
             </p>
             <p className="text-ink font-medium">So we decided to build those tools ourselves.</p>
             <p>
-              We are partners who met through the work, not through a business plan: an engineer, a salesman, a
-              marketer, an operations mind and a strategist, with a cybersecurity team alongside. Nobody invested in us.
+              We are partners who met through the work, not through a business plan: an engineer, a
+              cybersecurity lead, a salesman, an operations mind and a strategist. Nobody invested in us.
               Nobody gave us permission. We started building and the work spoke for itself.
             </p>
             <p>
