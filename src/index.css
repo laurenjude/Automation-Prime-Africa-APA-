@@ -10,18 +10,22 @@
 @layer base {
   :root,
   [data-theme='light'] {
-    --bg: 245 240 230;        /* warm paper */
-    --surface: 252 249 243;   /* card */
-    --sunken: 236 229 215;    /* stage behind screenshots */
-    --ink: 28 26 23;          /* text */
-    --muted: 99 93 84;
-    --faint: 148 141 129;
-    --line: 223 214 198;
+    --bg: 251 250 247;        /* bright warm white */
+    --surface: 255 255 255;
+    --sunken: 244 241 236;
+    --ink: 24 23 21;
+    --muted: 92 88 82;
+    --faint: 150 144 135;
+    --line: 232 227 218;
     --accent: 168 128 52;     /* deep, quiet gold */
-    --good: 46 122 88;
+    --good: 38 128 88;
     --bad: 178 68 47;
-    --inverse: 28 26 23;
-    --on-inverse: 245 240 230;
+    --inverse: 24 23 21;
+    --on-inverse: 251 250 247;
+    --sky-a: 246 205 172;     /* hero sky: peach */
+    --sky-b: 214 206 240;     /* lilac */
+    --sky-c: 205 226 244;     /* soft blue */
+    --dusk: 240 220 200;      /* where the hero hands over to the night shift */
     color-scheme: light;
   }
 
@@ -38,6 +42,10 @@
     --bad: 222 118 96;
     --inverse: 240 235 226;
     --on-inverse: 18 17 15;
+    --sky-a: 92 60 48;
+    --sky-b: 58 48 84;
+    --sky-c: 30 44 66;
+    --dusk: 30 26 30;
     color-scheme: dark;
   }
 
@@ -464,4 +472,96 @@
 
 @media (prefers-reduced-motion: reduce) {
   .star, .phone-row, .lift-card, .lift-tag, .ns-caption { animation: none !important; }
+}
+
+
+/* ─────────────────────────  Sky, sheets, word reveal  ───────────────────────── */
+
+/* Hero sky: soft drifting colour fields that fade into the night shift */
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(var(--bg)) 0%, rgb(var(--bg)) 30%, rgb(var(--dusk)) 100%);
+}
+.sky .blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.75;
+  will-change: transform;
+}
+.sky .b1 { width: 52vw; height: 52vw; left: -12vw; top: 8%; background: rgb(var(--sky-a)); animation: drift1 22s ease-in-out infinite alternate; }
+.sky .b2 { width: 46vw; height: 46vw; right: -10vw; top: -6%; background: rgb(var(--sky-c)); animation: drift2 26s ease-in-out infinite alternate; }
+.sky .b3 { width: 40vw; height: 40vw; left: 35%; bottom: -14%; background: rgb(var(--sky-b)); animation: drift3 30s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(8vw, 6vh) scale(1.1); } }
+@keyframes drift2 { to { transform: translate(-6vw, 10vh) scale(0.92); } }
+@keyframes drift3 { to { transform: translate(-10vw, -6vh) scale(1.12); } }
+@media (max-width: 767px) {
+  .sky .blob { filter: blur(50px); }
+  .sky .b1 { width: 90vw; height: 90vw; }
+  .sky .b2 { width: 80vw; height: 80vw; }
+  .sky .b3 { width: 80vw; height: 80vw; left: 10%; }
+}
+
+/* Problem pill: one problem at a time appears, gets struck, flips to handled */
+.cycler { position: relative; display: inline-grid; }
+.cycler > span { grid-area: 1 / 1; opacity: 0; animation: cycle 7.5s infinite; animation-delay: var(--d); white-space: nowrap; }
+.cycler .p { position: relative; }
+.cycler .p::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 55%;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: cycleStrike 7.5s infinite;
+  animation-delay: var(--d);
+}
+@keyframes cycle {
+  0% { opacity: 0; transform: translateY(8px); }
+  4%, 30% { opacity: 1; transform: none; }
+  34%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes cycleStrike {
+  0%, 12% { transform: scaleX(0); }
+  18%, 100% { transform: scaleX(1); }
+}
+.cycler-ok { opacity: 0; animation: cycleOk 2.5s infinite; animation-delay: 0.45s; }
+@keyframes cycleOk {
+  0%, 44% { opacity: 0; transform: scale(0.6); }
+  54%, 80% { opacity: 1; transform: none; }
+  88%, 100% { opacity: 0; }
+}
+
+/* Sheets: panels rise and widen into place as they scroll in */
+.sheet {
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+/* Hazel-style statement: words fill in as you scroll */
+.reveal-words span { transition: color 0.25s linear; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sky .blob, .cycler > span, .cycler .p::after, .cycler-ok { animation: none !important; }
+  .cycler > span:first-child, .cycler-ok { opacity: 1 !important; }
+  .sheet { transform: none !important; }
+}
+
+/* Menu bar over the night sky */
+html[data-nav='night'] header {
+  background: rgb(18 18 24 / 0.55) !important;
+  border-color: transparent !important;
+  color: rgb(240 235 226);
+}
+html[data-nav='night'] header nav a:not(.btn-primary),
+html[data-nav='night'] header button { color: rgb(240 235 226 / 0.85) !important; border-color: rgb(240 235 226 / 0.25) !important; }
+html[data-nav='night'] header .btn-primary { background: rgb(240 235 226); color: rgb(24 23 21); }
+html[data-nav='night'] .logo-chip { background: #F5F0E6; padding: 4px 8px; }
+header, header nav a, header button { transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease; }
+@media (max-width: 1023px) {
+  .moon { width: 30px; height: 30px; top: 12vh; box-shadow: inset -7px -4px 0 0 rgb(0 0 0 / 0.12); }
 }

@@ -17,7 +17,7 @@ const STEPS = [
 ];
 
 const START_MIN = 20 * 60 + 30; // 8:30 PM, so the story opens before the first event
-const END_MIN = 31 * 60 + 10; // 7:10 AM next day
+const END_MIN = 31 * 60 + 15; // 7:15 AM next day
 
 // Sky colours across the night (r,g,b) at time stops (minutes from 9 PM)
 const SKY = [
@@ -32,7 +32,16 @@ const SKY = [
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-function skyAt(m) {
+// The night starts in the hero's sunset colour and ends in the page colour, per theme.
+function skyFor(theme) {
+  const dark = theme === 'dark';
+  const sky = SKY.map(([t, c]) => [t, c]);
+  sky[0] = [0, dark ? [30, 26, 30] : [240, 220, 200]];
+  sky.push([640, dark ? [18, 17, 15] : [251, 250, 247]]);
+  return sky;
+}
+
+function skyAt(m, SKY) {
   const t = m - START_MIN;
   for (let i = 0; i < SKY.length - 1; i++) {
     const [t0, c0] = SKY[i];
@@ -87,12 +96,16 @@ export default function NightShift() {
       const m = lerp(START_MIN, END_MIN, p);
 
       // Sky and text colour
-      const [R, G, B] = skyAt(m);
+      const [R, G, B] = skyAt(m, skyFor(document.documentElement.dataset.theme));
       const lum = (0.299 * R + 0.587 * G + 0.114 * B) / 255;
       const dark = lum < 0.5;
       const stage = stageRef.current;
       stage.style.backgroundColor = `rgb(${R} ${G} ${B})`;
       stage.dataset.sky = dark ? 'night' : 'day';
+      // Let the menu bar go dark while it sits over the night sky
+      const over = r.top <= 80 && r.bottom >= 80;
+      if (over && dark) document.documentElement.dataset.nav = 'night';
+      else delete document.documentElement.dataset.nav;
 
       // Clock
       const t = fmt(m);
@@ -101,10 +114,10 @@ export default function NightShift() {
 
       // Moon arcs across, stars fade with darkness, dawn rises at the end
       const night = clamp((0.62 - lum) / 0.45);
-      moonRef.current.style.transform = `translate(${lerp(-8, 104, p)}vw, ${Math.sin(p * Math.PI) * -8}vh)`;
+      moonRef.current.style.transform = `translate(${lerp(-8, 104, p)}vw, ${Math.sin(p * Math.PI) * (window.innerWidth < 1024 ? -3 : -8)}vh)`;
       moonRef.current.style.opacity = String(night);
       starsRef.current.style.opacity = String(night);
-      dawnRef.current.style.opacity = String(clamp((p - 0.72) / 0.2));
+      dawnRef.current.style.opacity = String(clamp((p - 0.7) / 0.15) * clamp((1 - p) / 0.1));
 
       // Which event is showing
       let s = -1;
@@ -123,6 +136,7 @@ export default function NightShift() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
       cancelAnimationFrame(raf);
+      delete document.documentElement.dataset.nav;
     };
   }, []);
 

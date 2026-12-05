@@ -89,11 +89,29 @@ export function ExternalLink({ href, children, className = 'link-underline' }) {
   );
 }
 
+/** The drifting sunset sky behind heroes. */
+export function Sky({ fadeTo = 'dusk' }) {
+  return (
+    <div
+      className="sky"
+      aria-hidden="true"
+      style={fadeTo === 'bg' ? { background: 'rgb(var(--bg))' } : undefined}>
+      <div className="blob b1" />
+      <div className="blob b2" />
+      <div className="blob b3" />
+      {fadeTo === 'bg' && (
+        <div className="absolute inset-x-0 bottom-0 h-1/2" style={{ background: 'linear-gradient(to bottom, transparent, rgb(var(--bg)))' }} />
+      )}
+    </div>
+  );
+}
+
 /** Simple page header used by Services, About and Contact. */
 export function PageHero({ eyebrow, title, lede }) {
   return (
-    <section className="pt-36 md:pt-44 pb-14 md:pb-20 border-b border-line">
-      <div className="page">
+    <section className="relative pt-36 md:pt-44 pb-20 md:pb-28 overflow-hidden">
+      <Sky fadeTo="bg" />
+      <div className="page relative">
         <p className="eyebrow mb-5 hero-in">{eyebrow}</p>
         <h1 className="display text-5xl md:text-7xl max-w-4xl hero-in" style={{ animationDelay: '80ms' }}>
           {title}
@@ -130,5 +148,72 @@ export function HoverTilt({ children, className = '', max = 5 }) {
     <div ref={ref} onMouseMove={move} onMouseLeave={leave} className={`hover-tilt ${className}`}>
       {children}
     </div>
+  );
+}
+
+function useScrollProgress(ref, start = 1, end = 0.35) {
+  // 0 when the element's top is at `start` of the viewport, 1 when it reaches `end`.
+  const [p, setP] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const v = (vh * start - r.top) / (vh * (start - end));
+      setP(Math.min(1, Math.max(0, v)));
+    };
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    return () => {
+      window.removeEventListener('scroll', on);
+      window.removeEventListener('resize', on);
+      cancelAnimationFrame(raf);
+    };
+  }, [ref, start, end]);
+  return p;
+}
+
+/** A rounded panel that rises and widens into place as you scroll to it. */
+export function Sheet({ as: Tag = 'section', className = '', children, ...rest }) {
+  const ref = useRef(null);
+  const p = useScrollProgress(ref, 1, 0.45);
+  const e = 1 - Math.pow(1 - p, 3);
+  return (
+    <Tag
+      ref={ref}
+      className={`sheet ${className}`}
+      style={{ transform: `translateY(${(1 - e) * 60}px) scale(${0.94 + e * 0.06})` }}
+      {...rest}>
+      {children}
+    </Tag>
+  );
+}
+
+/** Hazel-style statement: each word fills from faint to ink as you scroll. */
+export function RevealWords({ text, className = '' }) {
+  const ref = useRef(null);
+  const p = useScrollProgress(ref, 0.9, 0.3);
+  const words = text.split(' ');
+  return (
+    <p ref={ref} className={`reveal-words ${className}`}>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {words.map((w, i) => {
+          const on = p * words.length > i;
+          return (
+            <span key={i} style={{ color: on ? 'rgb(var(--ink))' : 'rgb(var(--ink) / 0.16)' }}>
+              {w}{' '}
+            </span>
+          );
+        })}
+      </span>
+    </p>
   );
 }

@@ -3,7 +3,7 @@ import { NAV, SOCIALS, EMAIL_INFO, EMAIL_SUPPORT, CALENDLY } from '../data/site'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-sunken/50 overflow-hidden">
+    <footer className="mt-10 mx-3 md:mx-6 rounded-t-[36px] md:rounded-t-[48px] bg-sunken overflow-hidden">
       <div className="page pt-16 md:pt-20">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
           <div className="md:col-span-5">
@@ -59,7 +59,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 pt-6 border-t border-line flex flex-col md:flex-row gap-2 justify-between text-xs text-faint">
+        <div className="mt-16 pt-6 flex flex-col md:flex-row gap-2 justify-between text-xs text-faint">
           <p>© {new Date().getFullYear()} Automation Prime Africa. All rights reserved.</p>
           <p>Built in Lagos. Serving businesses across Africa and internationally.</p>
         </div>

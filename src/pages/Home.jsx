@@ -2,8 +2,8 @@ import { useState } from 'react';
 import LiveFeed from '../components/LiveFeed';
 import NightShift from '../components/NightShift';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, ShieldCheck } from 'lucide-react';
-import { Reveal, Frame, SectionHead, ExternalLink, HoverTilt } from '../components/ui';
+import { ArrowRight, ShieldCheck, Check } from 'lucide-react';
+import { Reveal, Frame, SectionHead, ExternalLink, HoverTilt, Sky, Sheet, RevealWords } from '../components/ui';
 import AnimatedCounter from '../components/AnimatedCounter';
 import { INDUSTRIES, STATS, STEPS, TESTIMONIAL, CALENDLY } from '../data/site';
 
@@ -21,23 +21,35 @@ function Hero() {
   };
 
   return (
-    <section className="relative pt-32 md:pt-40 pb-16 md:pb-24 overflow-hidden">
-      <div className="page grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center">
+    <section className="relative pt-32 md:pt-40 pb-24 md:pb-36 overflow-hidden">
+      <Sky />
+      <div className="page relative grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center">
         <div className="lg:col-span-6 relative z-10">
-          <h1 className="display text-[44px] leading-[1.04] sm:text-6xl lg:text-[68px]">
-            <span className="h-line" style={{ '--d': '0.15s' }}>Missed calls.</span>{' '}
-            <span className="h-line" style={{ '--d': '0.45s' }}>Lost leads.</span>{' '}
-            <span className="h-line" style={{ '--d': '0.75s' }}>Unpaid fees.</span>{' '}
-            <em className="accent-em h-caught">Caught while you sleep.</em>
+          {/* One problem at a time gets struck out and handled */}
+          <p className="hero-in inline-flex items-center gap-3 rounded-full bg-surface/80 backdrop-blur border border-line pl-3 pr-2 py-1.5 text-sm shadow-sm">
+            <span className="status-dot" aria-hidden="true" />
+            <span className="cycler text-muted" aria-label="Missed calls, lost leads and unpaid fees, handled">
+              <span className="p" style={{ '--d': '0s' }}>Missed call</span>
+              <span className="p" style={{ '--d': '2.5s' }}>Lost lead</span>
+              <span className="p" style={{ '--d': '5s' }}>Unpaid fee</span>
+            </span>
+            <span className="cycler-ok inline-flex items-center gap-1 rounded-full bg-good/10 text-good text-xs font-semibold px-2 py-0.5" aria-hidden="true">
+              <Check size={12} /> Handled
+            </span>
+          </p>
+          <h1
+            className="display mt-7 text-[64px] leading-[0.95] sm:text-[88px] lg:text-[104px] tracking-[-0.035em] hero-in"
+            style={{ animationDelay: '120ms' }}>
+            Caught while you <em className="accent-em">sleep.</em>
           </h1>
-          <p className="lede mt-6 max-w-md hero-in" style={{ animationDelay: '3.1s' }}>
+          <p className="lede mt-6 max-w-md hero-in" style={{ animationDelay: '240ms' }}>
             AI automation and cybersecurity for African businesses.
           </p>
 
           <form
             onSubmit={submit}
             className="mt-9 max-w-lg card p-2 pl-5 flex items-center gap-2 shadow-[0_20px_40px_-30px_rgb(var(--ink)/0.5)] hero-in"
-            style={{ animationDelay: '3.25s' }}>
+            style={{ animationDelay: '340ms' }}>
             <label htmlFor="idea" className="sr-only">
               What would you like to automate?
             </label>
@@ -53,13 +65,13 @@ function Hero() {
               <ArrowRight size={16} aria-hidden="true" />
             </button>
           </form>
-          <p className="mt-4 text-sm text-muted hero-in" style={{ animationDelay: '3.35s' }}>
+          <p className="mt-4 text-sm text-muted hero-in" style={{ animationDelay: '420ms' }}>
             Or <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="link-underline">book a free 30-minute call</a>.
           </p>
         </div>
 
         {/* A night shift, handled: the systems at work */}
-        <div className="lg:col-span-6 relative flex justify-center pt-16 pb-12 sm:pt-20 sm:pb-0 lg:pt-0 hero-in" style={{ animationDelay: '0.4s' }}>
+        <div className="lg:col-span-6 relative flex justify-center pt-16 pb-12 sm:pt-20 sm:pb-0 lg:pt-0 hero-in" style={{ animationDelay: '0.3s' }}>
           <div className="block lg:hidden xl:block orbit [--size:560px] sm:[--size:600px] xl:[--size:680px]" aria-hidden="true">
             {ORBIT.map((label, i) => (
               <span key={label} className="orbit-chip" style={{ '--a': `${(360 / ORBIT.length) * i}deg` }}>
@@ -90,7 +102,7 @@ const STRIP = [
 function Strip() {
   const row = [...STRIP, ...STRIP];
   return (
-    <div className="marquee-wrap border-y border-line overflow-hidden py-5" aria-hidden="true">
+    <div className="marquee-wrap overflow-hidden py-10 md:py-14" aria-hidden="true">
       <div className="marquee">
         {row.map((t, i) => (
           <span key={i} className="flex items-center font-display italic text-2xl md:text-3xl text-muted whitespace-nowrap px-6">
@@ -107,7 +119,7 @@ function Strip() {
 
 function Stats() {
   return (
-    <section className="border-b border-line">
+    <section>
       <div className="page grid grid-cols-2 md:grid-cols-4">
         {STATS.map((s, i) => (
           <Reveal
@@ -122,6 +134,21 @@ function Stats() {
             <p className="text-sm text-muted mt-3 max-w-[16ch]">{s.label}</p>
           </Reveal>
         ))}
+      </div>
+    </section>
+  );
+}
+
+/* ── Statement that fills in as you scroll ──────────────────────────── */
+
+function Manifesto() {
+  return (
+    <section className="py-28 md:py-40">
+      <div className="page">
+        <RevealWords
+          className="display text-[34px] leading-[1.15] md:text-6xl md:leading-[1.08] max-w-5xl"
+          text="Across Africa, businesses still run on paper, WhatsApp and memory. We build the systems that run them instead, and we keep those systems safe."
+        />
       </div>
     </section>
   );
@@ -257,7 +284,7 @@ function Industries() {
 
 function CaseStudy() {
   return (
-    <section className="py-24 md:py-32 bg-surface border-y border-line">
+    <Sheet className="mx-3 md:mx-6 rounded-[36px] md:rounded-[48px] bg-sunken py-20 md:py-28">
       <div className="page grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-5 lg:order-2">
           <SectionHead
@@ -308,12 +335,12 @@ function CaseStudy() {
         </div>
 
         <Reveal variant="tilt" className="lg:col-span-7 lg:order-1">
-          <div className="rounded-[28px] bg-sunken p-5 sm:p-8">
+          <div className="rounded-[28px] bg-surface p-5 sm:p-8">
             <Frame src="/work/horizon.webp" alt="Horizon Interpreters website built by APA" label="horizoninterpreters.uk" />
           </div>
         </Reveal>
       </div>
-    </section>
+    </Sheet>
   );
 }
 
@@ -321,7 +348,7 @@ function CaseStudy() {
 
 function SecurityBand() {
   return (
-    <section className="bg-inverse text-on-inverse py-20 md:py-28">
+    <Sheet className="mx-3 md:mx-6 mt-6 rounded-[36px] md:rounded-[48px] bg-inverse text-on-inverse py-20 md:py-28 overflow-hidden">
       <div className="page grid grid-cols-1 md:grid-cols-12 gap-10 items-end">
         <Reveal className="md:col-span-7">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] opacity-60 mb-5 inline-flex items-center gap-2">
@@ -344,7 +371,7 @@ function SecurityBand() {
           </a>
         </Reveal>
       </div>
-    </section>
+    </Sheet>
   );
 }
 
@@ -415,9 +442,10 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Strip />
       <NightShift />
+      <Strip />
       <Stats />
+      <Manifesto />
       <Industries />
       <CaseStudy />
       <SecurityBand />

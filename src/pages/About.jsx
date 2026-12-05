@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Reveal, PageHero } from '../components/ui';
+import { Reveal, PageHero, Sheet, RevealWords } from '../components/ui';
 import { CALENDLY } from '../data/site';
 
 const values = [
@@ -51,10 +51,10 @@ export default function About() {
             <p className="eyebrow">Our story</p>
           </Reveal>
           <Reveal delay={100} className="lg:col-span-7 space-y-6 text-lg leading-relaxed text-muted">
-            <p className="display text-3xl md:text-4xl text-ink leading-snug">
-              Businesses across Africa run on paper, WhatsApp and memory. Not because they want to, but because nobody
-              was building the tools they need.
-            </p>
+            <RevealWords
+              className="display text-3xl md:text-4xl leading-snug"
+              text="Businesses across Africa run on paper, WhatsApp and memory. Not because they want to, but because nobody was building the tools they need."
+            />
             <p>
               International software costs international prices and is designed for international workflows. A law firm
               in Lagos does not operate like a law firm in London. A clinic in Abuja does not run like a clinic in New
@@ -78,7 +78,7 @@ export default function About() {
       </section>
 
       {/* Values */}
-      <section className="py-20 md:py-28 bg-surface border-y border-line">
+      <Sheet className="mx-3 md:mx-6 rounded-[36px] md:rounded-[48px] bg-sunken py-20 md:py-28">
         <div className="page">
           <Reveal>
             <p className="eyebrow">What we believe</p>
@@ -97,7 +97,7 @@ export default function About() {
             ))}
           </div>
         </div>
-      </section>
+      </Sheet>
 
       {/* Team */}
       <section className="py-20 md:py-28">

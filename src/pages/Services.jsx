@@ -79,7 +79,7 @@ const alsoBuilt = [
 
 function Service({ s, index }) {
   return (
-    <article className="py-16 md:py-24 border-b border-line">
+    <article className="py-16 md:py-24">
       <div className="page grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
         <Reveal className="lg:col-span-5">
           <p className="text-xs text-faint tabular-nums">0{index + 1}</p>
