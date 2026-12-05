@@ -139,8 +139,8 @@ export default function About() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="link-underline text-sm inline-flex items-center gap-1"
-                        aria-label={`${m.name}'s website`}>
-                        Website <ArrowUpRight size={13} aria-hidden="true" />
+                        aria-label={`${m.name}'s portfolio`}>
+                        Portfolio <ArrowUpRight size={13} aria-hidden="true" />
                       </a>
                     )}
                   </div>
