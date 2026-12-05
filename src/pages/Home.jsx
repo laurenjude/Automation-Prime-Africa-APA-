@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSEO } from '../seo';
 import LiveFeed from '../components/LiveFeed';
 import NightShift from '../components/NightShift';
 import { Link, useNavigate } from 'react-router-dom';
@@ -454,6 +455,7 @@ function Closing() {
 }
 
 export default function Home() {
+  useSEO('/');
   return (
     <>
       <Hero />

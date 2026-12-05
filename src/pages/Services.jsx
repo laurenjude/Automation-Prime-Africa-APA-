@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useSEO } from '../seo';
 import { Reveal, Frame, PageHero, ExternalLink, SectionLabel } from '../components/ui';
 import { CALENDLY } from '../data/site';
 
@@ -128,6 +129,7 @@ function Service({ s, index }) {
 }
 
 export default function Services() {
+  useSEO('/services');
   return (
     <>
       <PageHero

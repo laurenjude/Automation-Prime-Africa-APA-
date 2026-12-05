@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
+import { useSEO } from '../seo';
 import { Reveal, PageHero, Sheet, RevealWords, SectionLabel } from '../components/ui';
 import { CALENDLY } from '../data/site';
 
@@ -18,7 +20,7 @@ const values = [
 ];
 
 const team = [
-  { name: 'Lauren Jude', role: 'Founder & Technical Lead', description: 'Architect behind every system APA delivers.' },
+  { name: 'Lauren Jude', role: 'Founder & Technical Lead', description: 'Architect behind every system APA delivers.', linkedin: 'https://www.linkedin.com/in/lauren-jude-ifeloju-ogonno-97b90b1a2' },
   { name: 'Michael Aighobahi', role: 'Sales Lead', description: 'Turns conversations into signed agreements.' },
   { name: 'Caleb Andrew', role: 'Cybersecurity Team Lead', description: 'Leads our security team and the APA Security Lab.' },
   { name: 'Adun Samuel', role: 'Operations Lead', description: 'Keeps every project running on schedule.' },
@@ -33,6 +35,7 @@ const initials = (n) =>
     .slice(0, 2);
 
 export default function About() {
+  useSEO('/about');
   return (
     <>
       <PageHero
@@ -118,6 +121,16 @@ export default function About() {
                 <h3 className="font-semibold mt-5">{m.name}</h3>
                 <p className="text-sm text-accent mt-1">{m.role}</p>
                 <p className="text-sm text-muted mt-3 leading-relaxed">{m.description}</p>
+                {m.linkedin && (
+                  <a
+                    href={m.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-underline text-sm mt-4 inline-flex items-center gap-1"
+                    aria-label={`${m.name} on LinkedIn`}>
+                    LinkedIn <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                )}
               </Reveal>
             ))}
           </div>

@@ -25,9 +25,10 @@ function Layout({ children }) {
   );
 }
 
-export default function App() {
+/** The routed site without a router, so it can be rendered on the server too. */
+export function AppRoutes() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <Layout>
         <Routes>
@@ -38,6 +39,14 @@ export default function App() {
           <Route path="*" element={<Home />} />
         </Routes>
       </Layout>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

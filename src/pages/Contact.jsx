@@ -1,8 +1,10 @@
 import ContactForm from '../components/ContactForm';
+import { useSEO } from '../seo';
 import { Reveal, PageHero, ExternalLink } from '../components/ui';
 import { CALENDLY, EMAIL_INFO, EMAIL_SUPPORT, SOCIALS, WHATSAPP } from '../data/site';
 
 export default function Contact() {
+  useSEO('/contact');
   return (
     <>
       <PageHero
