@@ -20,9 +20,9 @@ const values = [
 ];
 
 const team = [
-  { name: 'Lauren Jude', role: 'Founder & Technical Lead', description: 'Architect behind every system APA delivers.', linkedin: 'https://www.linkedin.com/in/lauren-jude-ifeloju-ogonno-97b90b1a2' },
+  { name: 'Lauren Jude', role: 'Founder & Technical Lead', description: 'Architect behind every system APA delivers.', linkedin: 'https://www.linkedin.com/in/lauren-jude-ifeloju-ogonno-97b90b1a2', website: 'https://laurens-potfolio.vercel.app' },
   { name: 'Michael Aighobahi', role: 'Sales Lead', description: 'Turns conversations into signed agreements.' },
-  { name: 'Caleb Andrew', role: 'Cybersecurity Team Lead', description: 'Leads our security team and the APA Security Lab.' },
+  { name: 'Caleb Andrew', role: 'Cybersecurity Team Lead', description: 'Leads our security team and the APA Security Lab.', linkedin: 'https://www.linkedin.com/in/caleb-andrew-omojowo-160a85295' },
   { name: 'Adun Samuel', role: 'Operations Lead', description: 'Keeps every project running on schedule.' },
   { name: 'Robert Rocha', role: 'Strategy Lead', description: 'Points the company in the right direction.' },
 ];
@@ -121,15 +121,29 @@ export default function About() {
                 <h3 className="font-semibold mt-5">{m.name}</h3>
                 <p className="text-sm text-accent mt-1">{m.role}</p>
                 <p className="text-sm text-muted mt-3 leading-relaxed">{m.description}</p>
-                {m.linkedin && (
-                  <a
-                    href={m.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-underline text-sm mt-4 inline-flex items-center gap-1"
-                    aria-label={`${m.name} on LinkedIn`}>
-                    LinkedIn <ArrowUpRight size={13} aria-hidden="true" />
-                  </a>
+                {(m.linkedin || m.website) && (
+                  <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
+                    {m.linkedin && (
+                      <a
+                        href={m.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-underline text-sm inline-flex items-center gap-1"
+                        aria-label={`${m.name} on LinkedIn`}>
+                        LinkedIn <ArrowUpRight size={13} aria-hidden="true" />
+                      </a>
+                    )}
+                    {m.website && (
+                      <a
+                        href={m.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-underline text-sm inline-flex items-center gap-1"
+                        aria-label={`${m.name}'s website`}>
+                        Website <ArrowUpRight size={13} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
                 )}
               </Reveal>
             ))}
