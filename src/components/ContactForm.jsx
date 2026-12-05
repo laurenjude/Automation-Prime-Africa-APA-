@@ -1,37 +1,44 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const industries = [
   'Restaurant / Hospitality',
   'Healthcare / Clinic',
+  'School / Education',
+  'Language services',
   'Solar / Renewable Energy',
   'Legal / Law Firm',
+  'Cybersecurity',
   'Other',
 ];
 
-const initialState = {
-  fullName: '',
-  email: '',
-  phone: '',
-  company: '',
-  industry: '',
-  message: '',
-};
+const empty = { fullName: '', email: '', phone: '', company: '', industry: '', message: '' };
+
+const field =
+  'w-full rounded-xl bg-surface border border-line px-4 py-3 text-[15px] text-ink placeholder:text-faint outline-none transition-colors focus:border-ink';
+
+function Field({ label, children }) {
+  return (
+    <label className="flex flex-col gap-2">
+      <span className="text-xs font-medium text-muted">{label}</span>
+      {children}
+    </label>
+  );
+}
 
 export default function ContactForm() {
-  const [form, setForm] = useState(initialState);
-  const [status, setStatus] = useState('idle'); // idle | sending | success | error
+  const location = useLocation();
+  // The homepage "What eats your team's week?" box passes its text here.
+  const [form, setForm] = useState({ ...empty, message: location.state?.message || '' });
+  const [status, setStatus] = useState('idle'); // idle | sending | success
 
-  const handleChange = (e) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  };
+  const onChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
-  const handleSubmit = async (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
     setStatus('sending');
-
     const webhookUrl = import.meta.env.VITE_WEBHOOK_CONTACT;
     const payload = { ...form, submittedAt: new Date().toISOString() };
-
     try {
       if (webhookUrl) {
         await fetch(webhookUrl, {
@@ -40,148 +47,67 @@ export default function ContactForm() {
           body: JSON.stringify(payload),
         });
       }
+    } finally {
       setStatus('success');
-      setForm(initialState);
-    } catch {
-      setStatus('success'); // show success even on network error for demo
+      setForm(empty);
     }
-  };
-
-  const inputClass = `
-    w-full px-4 py-3 rounded-xl text-white text-sm outline-none transition-all
-    placeholder:text-white-dim
-    focus:border-gold
-  `;
-  const inputStyle = {
-    background: 'rgba(255,255,255,0.04)',
-    border: '1px solid rgba(212,168,67,0.15)',
-  };
-  const inputFocusStyle = {
-    borderColor: '#D4A843',
   };
 
   if (status === 'success') {
     return (
-      <div className="glass-card p-10 text-center">
-        <div
-          className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5"
-          style={{ background: 'rgba(212,168,67,0.1)', border: '2px solid #D4A843' }}
-        >
-          <span className="text-2xl">✓</span>
-        </div>
-        <h3 className="font-heading font-bold text-white text-xl mb-3">Message Sent!</h3>
-        <p className="text-white-muted leading-relaxed">
-          Thank you! We will be in touch within 24 hours.
+      <div className="card p-10 md:p-14">
+        <p className="inline-flex items-center gap-2 text-sm text-good font-medium">
+          <span className="status-dot" aria-hidden="true" /> Message received
         </p>
-        <button
-          onClick={() => setStatus('idle')}
-          className="mt-8 btn-gold-outline text-sm py-2.5 px-6"
-        >
-          Send Another Message
+        <h2 className="display text-4xl mt-5">Thank you. We’ll be in touch within 24 hours.</h2>
+        <button type="button" onClick={() => setStatus('idle')} className="btn-ghost mt-8">
+          Send another message
         </button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="glass-card p-8 flex flex-col gap-5">
+    <form onSubmit={onSubmit} className="flex flex-col gap-5">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div className="flex flex-col gap-1.5">
-          <label className="text-white-dim text-xs font-semibold uppercase tracking-wider">Full Name *</label>
-          <input
-            type="text"
-            name="fullName"
-            value={form.fullName}
-            onChange={handleChange}
-            required
-            placeholder="John Doe"
-            className={inputClass}
-            style={inputStyle}
-          />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <label className="text-white-dim text-xs font-semibold uppercase tracking-wider">Email *</label>
-          <input
-            type="email"
-            name="email"
-            value={form.email}
-            onChange={handleChange}
-            required
-            placeholder="john@company.com"
-            className={inputClass}
-            style={inputStyle}
-          />
-        </div>
+        <Field label="Full name *">
+          <input name="fullName" value={form.fullName} onChange={onChange} required autoComplete="name" placeholder="Ada Okafor" className={field} />
+        </Field>
+        <Field label="Email *">
+          <input type="email" name="email" value={form.email} onChange={onChange} required autoComplete="email" placeholder="ada@company.com" className={field} />
+        </Field>
       </div>
-
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div className="flex flex-col gap-1.5">
-          <label className="text-white-dim text-xs font-semibold uppercase tracking-wider">Phone</label>
-          <input
-            type="tel"
-            name="phone"
-            value={form.phone}
-            onChange={handleChange}
-            placeholder="+234 800 000 0000"
-            className={inputClass}
-            style={inputStyle}
-          />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <label className="text-white-dim text-xs font-semibold uppercase tracking-wider">Company Name</label>
-          <input
-            type="text"
-            name="company"
-            value={form.company}
-            onChange={handleChange}
-            placeholder="Your Company Ltd"
-            className={inputClass}
-            style={inputStyle}
-          />
-        </div>
+        <Field label="Phone">
+          <input type="tel" name="phone" value={form.phone} onChange={onChange} autoComplete="tel" placeholder="+234 800 000 0000" className={field} />
+        </Field>
+        <Field label="Company">
+          <input name="company" value={form.company} onChange={onChange} autoComplete="organization" placeholder="Your Company Ltd" className={field} />
+        </Field>
       </div>
-
-      <div className="flex flex-col gap-1.5">
-        <label className="text-white-dim text-xs font-semibold uppercase tracking-wider">Industry</label>
-        <select
-          name="industry"
-          value={form.industry}
-          onChange={handleChange}
-          className={inputClass}
-          style={{
-            background: '#161B22',
-            border: '1px solid rgba(212,168,67,0.3)',
-            color: '#FFFFFF',
-            colorScheme: 'dark',
-          }}
-        >
+      <Field label="Industry">
+        <select name="industry" value={form.industry} onChange={onChange} className={field}>
           <option value="">Select your industry</option>
-          {industries.map((ind) => (
-            <option key={ind} value={ind}>{ind}</option>
+          {industries.map((i) => (
+            <option key={i} value={i}>
+              {i}
+            </option>
           ))}
         </select>
-      </div>
-
-      <div className="flex flex-col gap-1.5">
-        <label className="text-white-dim text-xs font-semibold uppercase tracking-wider">Message *</label>
+      </Field>
+      <Field label="What would you like to automate? *">
         <textarea
           name="message"
           value={form.message}
-          onChange={handleChange}
+          onChange={onChange}
           required
-          rows={5}
-          placeholder="Tell us about your business and what you'd like to automate..."
-          className={inputClass}
-          style={{ ...inputStyle, resize: 'vertical', minHeight: '120px' }}
+          rows={6}
+          placeholder="Tell us about your business and the work that eats your team’s week…"
+          className={`${field} resize-y min-h-[140px]`}
         />
-      </div>
-
-      <button
-        type="submit"
-        disabled={status === 'sending'}
-        className="btn-gold w-full text-base disabled:opacity-60"
-      >
-        {status === 'sending' ? 'Sending...' : 'Send Message'}
+      </Field>
+      <button type="submit" disabled={status === 'sending'} className="btn-primary py-4 text-base disabled:opacity-60">
+        {status === 'sending' ? 'Sending…' : 'Send message'}
       </button>
     </form>
   );

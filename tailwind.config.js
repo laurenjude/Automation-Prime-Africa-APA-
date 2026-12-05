@@ -1,44 +1,34 @@
 /** @type {import('tailwindcss').Config} */
+// Colours come from CSS variables in src/index.css so light (default) and dark
+// themes share one set of class names.
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        'dark-primary': '#0D1117',
-        'dark-secondary': '#161B22',
-        'dark-tertiary': '#1C2333',
-        'navy': '#1B2A4A',
-        'gold': '#D4A843',
-        'gold-light': '#E8C36A',
-        'gold-dark': '#B8922F',
-        'white-muted': '#A0A0A0',
-        'white-dim': '#6B7280',
+        bg: v('bg'),
+        surface: v('surface'),
+        sunken: v('sunken'),
+        ink: v('ink'),
+        muted: v('muted'),
+        faint: v('faint'),
+        line: v('line'),
+        accent: v('accent'),
+        good: v('good'),
+        bad: v('bad'),
+        inverse: v('inverse'),
+        'on-inverse': v('on-inverse'),
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        heading: ['Poppins', 'sans-serif'],
+        sans: ['"Inter Variable"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['"Newsreader Variable"', 'Newsreader', 'Georgia', 'serif'],
       },
-      backgroundImage: {
-        'gradient-gold': 'linear-gradient(135deg, #D4A843, #E8C36A)',
-        'gradient-dark': 'linear-gradient(135deg, #0D1117, #161B22)',
-      },
-      backdropBlur: {
-        xs: '2px',
-      },
-      animation: {
-        'fade-up': 'fadeUp 0.6s ease-out forwards',
-        'count-up': 'countUp 2s ease-out forwards',
-      },
-      keyframes: {
-        fadeUp: {
-          '0%': { opacity: '0', transform: 'translateY(30px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
+      maxWidth: {
+        page: '1200px',
       },
     },
   },
   plugins: [],
-}
+};

@@ -10,10 +10,18 @@
       gtag('js', new Date());
     </script>
     <!-- End Google Tag Manager -->
-    <link
-      rel="preload"
-      as="image"
-      href="/hero-bg.png" />
+    <script>
+      // Apply saved theme before paint so there is no flash. Light is the default.
+      (function () {
+        try {
+          var t = localStorage.getItem('apa-theme');
+          document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <meta name="theme-color" content="#F5F0E6" />
     <link
       rel="icon"
       type="image/png"
@@ -26,20 +34,10 @@
       content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Intelligent automation systems that save time, reduce errors, and grow your business." />
+      content="AI automation and cybersecurity for African businesses. Systems that answer calls, follow up leads and track fees, built, tested and protected by one team in Lagos." />
     <title>
       Automation Prime Africa Smart Systems. Real Results. Built for Africa.
     </title>
-    <link
-      rel="preconnect"
-      href="https://fonts.googleapis.com" />
-    <link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap"
-      rel="stylesheet" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",

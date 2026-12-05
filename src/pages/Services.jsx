@@ -1,164 +1,183 @@
 import { Link } from 'react-router-dom';
-import { Phone, Building2, Sun, Scale } from 'lucide-react';
-import ScrollFadeIn from '../components/ScrollFadeIn';
-import CTASection from '../components/CTASection';
+import { Reveal, Frame, PageHero, ExternalLink } from '../components/ui';
+import { CALENDLY } from '../data/site';
 
 const services = [
   {
-    icon: Phone,
     title: 'AI Voice Concierge',
-    problem: 'Your business misses phone calls during peak hours and after hours. Every missed call is a customer lost to a competitor.',
-    solution: 'An AI phone agent that answers every call 24/7. Takes orders, books reservations, answers FAQs, escalates to staff, logs everything to your CRM, and sends confirmation emails.',
+    for: 'Restaurants, hotels, clinics, salons',
+    problem: 'Your business misses calls during peak hours and after hours. Every missed call is a customer lost to a competitor.',
+    solution: 'An AI phone agent that answers every call, 24/7. It takes orders, books reservations, answers common questions, hands over to staff when needed, logs everything to your CRM and sends confirmation emails.',
     stats: [
-      { value: '100%', label: 'Calls Answered' },
-      { value: '24/7/365', label: 'Availability' },
-      { value: '₦80K–200K', label: 'Monthly Savings' },
-      { value: '1–3 Weeks', label: 'Setup Time' },
+      { value: '100%', label: 'Calls answered' },
+      { value: '24/7', label: 'Availability' },
+      { value: '₦80K–200K', label: 'Monthly savings' },
+      { value: '1–3 wks', label: 'Setup time' },
     ],
     price: '$1,000 – $3,000',
-    flip: false,
+    image: '/work/ember-and-bun.webp',
+    imageAlt: 'Ember & Bun demo site with the AI Voice Concierge',
+    demo: { label: 'Call the demo agent', href: 'https://ember-and-bun-gules.vercel.app/' },
   },
   {
-    icon: Building2,
     title: 'Clinic Management System',
-    problem: 'Clinics manage bookings via WhatsApp, track payments in Excel, send reminders manually.',
-    solution: 'Five automated workflows covering booking, appointment reminders, staff updates, payment tracking, and end-of-treatment flow with error monitoring.',
+    for: 'Dental clinics, hospitals, healthcare',
+    problem: 'Clinics manage bookings over WhatsApp, track payments in Excel and send reminders by hand.',
+    solution: 'Five automated workflows covering booking, appointment reminders, staff updates, payment tracking and the end-of-treatment flow, with error monitoring behind it all.',
     stats: [
-      { value: 'Up to 60%', label: 'No-Show Reduction' },
-      { value: '10–15 Hrs', label: 'Admin Hours Saved Weekly' },
-      { value: '5+1', label: 'Automated Workflows' },
-      { value: '2–3 Weeks', label: 'Setup Time' },
+      { value: 'Up to 60%', label: 'Fewer no-shows' },
+      { value: '10–15 hrs', label: 'Admin saved weekly' },
+      { value: '5 + 1', label: 'Automated workflows' },
+      { value: '2–3 wks', label: 'Setup time' },
     ],
     price: '$1,500 – $3,000',
-    flip: true,
+    image: '/work/orthoclinic-booking.webp',
+    imageAlt: 'OrthoClinic Pro public booking page',
+    demo: { label: 'Try patient booking', href: 'https://the-clinic-black.vercel.app/book' },
   },
   {
-    icon: Sun,
     title: 'Solar Lead Automation',
-    problem: 'Your sales team takes 24–48 hours to follow up. By then the customer has three other quotes.',
-    solution: 'Instant personalised savings estimates, branded emails, WhatsApp messages, and automatic follow-up at 24 and 72 hours.',
+    for: 'Solar companies, installers, renewable energy',
+    problem: 'Your sales team takes 24 to 48 hours to follow up. By then the customer has three other quotes.',
+    solution: 'Instant personalised savings estimates, branded emails and WhatsApp messages, with automatic follow-ups at 24 and 72 hours.',
     stats: [
-      { value: '<10 Sec', label: 'Response Time' },
-      { value: 'Up to 3x', label: 'Conversion Lift' },
-      { value: '24hr + 72hr', label: 'Auto Follow-Up' },
-      { value: '1–2 Weeks', label: 'Setup Time' },
+      { value: '<10 sec', label: 'Response time' },
+      { value: 'Up to 3×', label: 'Conversion lift' },
+      { value: '24h + 72h', label: 'Auto follow-up' },
+      { value: '1–2 wks', label: 'Setup time' },
     ],
     price: '$500 – $1,500',
-    flip: false,
   },
   {
-    icon: Scale,
     title: 'LegalFlow AI',
-    problem: 'Law firms track cases in paper folders, deadlines in notebooks, invoices in Excel. One missed deadline can cost an entire case.',
-    solution: 'Six interconnected workflows behind a branded web dashboard with login, case management, document classification, deadline tracking, billing, and morning executive briefings.',
+    for: 'Law firms, legal consultancies',
+    problem: 'Cases sit in paper folders, deadlines in notebooks and invoices in Excel. One missed deadline can cost a whole case.',
+    solution: 'Six connected workflows behind a branded web dashboard with login, case management, document sorting, deadline tracking, billing and a morning briefing for partners.',
     stats: [
-      { value: 'Auto', label: 'Deadline Reminders' },
-      { value: '6', label: 'Interconnected Workflows' },
-      { value: 'Full', label: 'Web Dashboard' },
-      { value: '3–6 Weeks', label: 'Setup Time' },
+      { value: 'Auto', label: 'Deadline reminders' },
+      { value: '6', label: 'Connected workflows' },
+      { value: 'Full', label: 'Web dashboard' },
+      { value: '3–6 wks', label: 'Setup time' },
     ],
     price: '$3,000 – $10,000',
-    flip: true,
   },
 ];
 
-function ServiceBlock({ icon: Icon, title, problem, solution, stats, price, flip }) {
+const alsoBuilt = [
+  {
+    title: 'LedgerEd',
+    note: 'School finance and fee transparency. In pilot with a 2,000-student school in Cameroon.',
+    href: 'https://ledgered.vercel.app',
+  },
+  {
+    title: 'APA Security Lab',
+    note: 'Hands-on attack and defence training, led by our in-house cybersecurity team.',
+    href: 'https://apa-security-lab.vercel.app/login',
+  },
+  {
+    title: 'Custom platforms',
+    note: 'Booking, invoicing and operations systems built around how your business already works.',
+    to: '/contact',
+  },
+];
+
+function Service({ s, index }) {
   return (
-    <section className="py-16 md:py-24" style={{ background: flip ? '#161B22' : '#0D1117' }}>
-      <div className="max-w-7xl mx-auto px-6">
-        <ScrollFadeIn>
-          <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-start ${flip ? 'lg:[&>*:first-child]:order-2' : ''}`}>
-            {/* Text side */}
+    <article className="py-16 md:py-24 border-b border-line">
+      <div className="page grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+        <Reveal className="lg:col-span-5">
+          <p className="text-xs text-faint tabular-nums">0{index + 1}</p>
+          <h2 className="display text-4xl md:text-5xl mt-3">{s.title}</h2>
+          <p className="text-sm text-muted mt-3">{s.for}</p>
+
+          <p className="eyebrow mt-10">The problem</p>
+          <p className="mt-2 leading-relaxed">{s.problem}</p>
+          <p className="eyebrow mt-7">What we build</p>
+          <p className="mt-2 leading-relaxed text-muted">{s.solution}</p>
+
+          <div className="mt-9 flex flex-wrap items-end gap-x-8 gap-y-5">
             <div>
-              <div className="flex items-center gap-4 mb-6">
-                <div
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0"
-                  style={{ background: 'rgba(212,168,67,0.1)', border: '1px solid rgba(212,168,67,0.2)' }}
-                >
-                  <Icon size={28} className="text-gold" />
-                </div>
-                <h2 className="font-heading font-black text-2xl md:text-3xl text-white">{title}</h2>
-              </div>
-
-              <div className="mb-6 p-5 rounded-xl" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                <p className="text-white-dim text-xs font-bold uppercase tracking-widest mb-2">The Problem</p>
-                <p className="text-white-muted leading-relaxed">{problem}</p>
-              </div>
-
-              <div className="mb-8 p-5 rounded-xl" style={{ background: 'rgba(212,168,67,0.04)', border: '1px solid rgba(212,168,67,0.12)' }}>
-                <p className="text-gold text-xs font-bold uppercase tracking-widest mb-2">The Solution</p>
-                <p className="text-white-muted leading-relaxed">{solution}</p>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <div>
-                  <p className="text-white-dim text-xs uppercase tracking-widest mb-1">Investment</p>
-                  <p className="font-heading font-black text-2xl text-gradient-gold">{price}</p>
-                </div>
-                <Link to="/contact" className="btn-gold ml-auto text-sm py-3 px-6 whitespace-nowrap">
-                  Request a Demo
-                </Link>
-              </div>
+              <p className="text-xs text-muted">Investment</p>
+              <p className="display text-3xl mt-1">{s.price}</p>
             </div>
-
-            {/* Stats side */}
-            <div className="grid grid-cols-2 gap-4">
-              {stats.map(({ value, label }) => (
-                <div
-                  key={label}
-                  className="glass-card p-6 text-center"
-                >
-                  <p className="font-heading font-black text-2xl text-gradient-gold mb-2">{value}</p>
-                  <p className="text-white-muted text-sm leading-relaxed">{label}</p>
-                </div>
-              ))}
-            </div>
+            <Link to="/contact" className="btn-primary">
+              Request a demo
+            </Link>
           </div>
-        </ScrollFadeIn>
+          {s.demo && (
+            <p className="mt-5">
+              <ExternalLink href={s.demo.href}>{s.demo.label}</ExternalLink>
+            </p>
+          )}
+        </Reveal>
+
+        <Reveal delay={120} className="lg:col-span-7">
+          {s.image && (
+            <div className="rounded-[28px] bg-sunken p-5 sm:p-8 mb-6">
+              <Frame src={s.image} alt={s.imageAlt} label={s.title} />
+            </div>
+          )}
+          <dl className="grid grid-cols-2 border-t border-l border-line rounded-2xl overflow-hidden">
+            {s.stats.map((st) => (
+              <div key={st.label} className="p-6 border-r border-b border-line bg-surface">
+                <dd className="display text-3xl">{st.value}</dd>
+                <dt className="text-sm text-muted mt-2">{st.label}</dt>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
       </div>
-    </section>
+    </article>
   );
 }
 
 export default function Services() {
   return (
     <>
-      {/* Hero */}
-      <section
-        className="relative flex items-center justify-center text-center"
-        style={{
-          minHeight: '50vh',
-          background: 'linear-gradient(160deg, #0D1117 0%, #1B2A4A 100%)',
-          paddingTop: '100px',
-        }}
-      >
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{ background: 'radial-gradient(ellipse 60% 60% at 50% 60%, rgba(212,168,67,0.07) 0%, transparent 70%)' }}
-        />
-        <div className="relative z-10 px-6 py-16">
-          <h1 className="font-heading font-black text-white mb-4" style={{ fontSize: 'clamp(2.2rem, 5vw, 3.5rem)' }}>
-            Our <span className="text-gradient-gold">Services</span>
-          </h1>
-          <div className="gold-line mb-5" />
-          <p className="text-white-muted text-lg max-w-xl mx-auto leading-relaxed">
-            Four production-ready automation systems designed for specific industries
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Services & pricing"
+        title={
+          <>
+            Systems that do the work your team <em>shouldn’t have to.</em>
+          </>
+        }
+        lede="Four production-ready automation systems, each built for a specific industry, plus custom platforms and cybersecurity training."
+      />
 
-      {services.map((svc) => (
-        <ServiceBlock key={svc.title} {...svc} />
+      {services.map((s, i) => (
+        <Service key={s.title} s={s} index={i} />
       ))}
 
-      <section className="py-16 text-center" style={{ background: '#1C2333' }}>
-        <div className="max-w-xl mx-auto px-6">
-          <ScrollFadeIn>
-            <p className="text-white-muted text-lg mb-6">Not sure which system fits your business?</p>
-            <Link to="/contact" className="btn-gold text-base px-10">
-              Book a Free Consultation
-            </Link>
-          </ScrollFadeIn>
+      <section className="py-20 md:py-28">
+        <div className="page">
+          <Reveal>
+            <p className="eyebrow">Also from APA</p>
+            <h2 className="display text-4xl md:text-5xl mt-4">Beyond the four systems.</h2>
+          </Reveal>
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
+            {alsoBuilt.map((a, i) => (
+              <Reveal key={a.title} delay={i * 90} className="card p-7 flex flex-col">
+                <h3 className="display text-2xl">{a.title}</h3>
+                <p className="text-muted mt-3 leading-relaxed flex-1">{a.note}</p>
+                <div className="mt-6">
+                  {a.href ? (
+                    <ExternalLink href={a.href}>Open {a.title}</ExternalLink>
+                  ) : (
+                    <Link to={a.to} className="link-underline">
+                      Tell us what you need
+                    </Link>
+                  )}
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal className="mt-20 text-center">
+            <p className="lede">Not sure which system fits your business?</p>
+            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6 px-7 py-3.5">
+              Book a free consultation
+            </a>
+          </Reveal>
         </div>
       </section>
     </>
