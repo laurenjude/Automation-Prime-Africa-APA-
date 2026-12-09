@@ -67,6 +67,11 @@ const alsoBuilt = [
     href: 'https://ledgered.vercel.app',
   },
   {
+    title: 'APA Shield',
+    note: 'Email, domain and link security checks in one dashboard, with monitoring and alerts. Built by our cybersecurity team.',
+    href: 'https://apa-shield.vercel.app/',
+  },
+  {
     title: 'APA Security Lab',
     note: 'Hands-on attack and defence training, led by our in-house cybersecurity team.',
     href: 'https://apa-security-lab.vercel.app/login',
@@ -139,7 +144,7 @@ export default function Services() {
             Systems that do the work your team <em>shouldn’t have to.</em>
           </>
         }
-        lede="Four production-ready automation systems, each built for a specific industry, plus custom platforms and cybersecurity training."
+        lede="Four production-ready automation systems, each built for a specific industry, plus custom platforms and cybersecurity tools."
       />
 
       {services.map((s, i) => (
@@ -152,7 +157,7 @@ export default function Services() {
           <Reveal>
             <h2 className="display text-4xl md:text-5xl">Beyond the four systems.</h2>
           </Reveal>
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {alsoBuilt.map((a, i) => (
               <Reveal key={a.title} delay={i * 90} className="card p-7 flex flex-col">
                 <h3 className="display text-2xl">{a.title}</h3>

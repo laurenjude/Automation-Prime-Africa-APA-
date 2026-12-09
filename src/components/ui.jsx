@@ -45,6 +45,7 @@ const DIMS = {
   '/work/horizon.webp': [838, 560],
   '/work/ember-and-bun.webp': [880, 521],
   '/work/security-lab.webp': [878, 521],
+  '/work/apa-shield.webp': [878, 560],
 };
 
 /** Real product screenshot inside a quiet browser frame. */

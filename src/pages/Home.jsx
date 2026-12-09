@@ -355,6 +355,28 @@ function CaseStudy() {
 
 /* ── Security band ────────────────────────────────────────────────── */
 
+const SECURITY_TOOLS = [
+  {
+    name: 'APA Shield',
+    kind: 'Check your exposure',
+    desc: 'Four checks from one dashboard, plus monitoring for your own email addresses and domains with the alerts you choose.',
+    checks: ['Email Scan', 'Domain Scan', 'Link Verification', 'Full Scan'],
+    image: '/work/apa-shield.webp',
+    alt: 'APA Shield dashboard with Email Scan, Domain Scan, Link Verification and Full Scan',
+    href: 'https://apa-shield.vercel.app/',
+    cta: 'Try APA Shield',
+  },
+  {
+    name: 'APA Security Lab',
+    kind: 'Train your people',
+    desc: 'Guided attack and defence scenarios that let teams practise in a safe environment and track their progress.',
+    image: '/work/security-lab.webp',
+    alt: 'APA Security Lab sign-in page',
+    href: 'https://apa-security-lab.vercel.app/login',
+    cta: 'Visit the Security Lab',
+  },
+];
+
 function SecurityBand() {
   return (
     <Sheet className="mx-3 md:mx-6 mt-6 rounded-[36px] md:rounded-[48px] bg-inverse text-on-inverse py-20 md:py-28 overflow-hidden">
@@ -372,16 +394,40 @@ function SecurityBand() {
         </Reveal>
         <Reveal delay={120} className="md:col-span-4 md:col-start-9">
           <p className="opacity-70 leading-relaxed">
-            The same team runs the APA Security Lab, where companies train against real attack and defence scenarios.
+            Our cybersecurity team has built two tools you can use today: one that checks your exposure, and one that
+            trains your people.
           </p>
-          <a
-            href="https://apa-security-lab.vercel.app/login"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-1 font-medium underline underline-offset-4 decoration-current/30 hover:decoration-current">
-            Visit the Security Lab <ArrowRight size={15} aria-hidden="true" />
-          </a>
         </Reveal>
+      </div>
+
+      <div className="page mt-14 grid grid-cols-1 lg:grid-cols-2 gap-5">
+        {SECURITY_TOOLS.map((t, i) => (
+          <Reveal
+            key={t.name}
+            delay={i * 120}
+            className="rounded-[28px] border border-on-inverse/15 bg-on-inverse/[0.04] p-5 sm:p-7 flex flex-col">
+            <Frame src={t.image} alt={t.alt} label={t.name} />
+            <p className="mt-7 text-[11px] font-semibold uppercase tracking-[0.18em] opacity-60">{t.kind}</p>
+            <h3 className="font-display text-3xl mt-2 tracking-[-0.02em]">{t.name}</h3>
+            <p className="opacity-70 leading-relaxed mt-3">{t.desc}</p>
+            {t.checks && (
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {t.checks.map((c) => (
+                  <li key={c} className="rounded-full border border-on-inverse/20 px-3 py-1 text-xs opacity-80">
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <a
+              href={t.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-auto pt-7 inline-flex items-center gap-1 font-medium underline underline-offset-4 decoration-current/30 hover:decoration-current self-start">
+              {t.cta} <ArrowRight size={15} aria-hidden="true" />
+            </a>
+          </Reveal>
+        ))}
       </div>
     </Sheet>
   );

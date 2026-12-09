@@ -104,12 +104,15 @@ export const INDUSTRIES = [
     key: 'security',
     tab: 'Cybersecurity',
     pain: 'Most teams only discover the gaps in their defences after an attacker has found them.',
-    system: 'APA Security Lab',
-    what: 'Led by our in-house cybersecurity team, the lab takes teams through guided attack and defence scenarios and tracks their progress. It is the same principle behind every system we ship: automate it, then protect it.',
-    proof: 'Live assessment lab',
-    image: '/work/security-lab.webp',
-    imageAlt: 'APA Security Lab sign-in page',
-    links: [{ label: 'Open the Security Lab', href: 'https://apa-security-lab.vercel.app/login' }],
+    system: 'APA Shield & APA Security Lab',
+    what: 'Built by our in-house cybersecurity team. APA Shield runs four checks from one dashboard: exposed email addresses, the domain settings that stop spoofing, warning signs in links, and a full scan of all three, with monitoring and alerts. The Security Lab trains teams on real attack and defence scenarios.',
+    proof: 'Two live security tools',
+    image: '/work/apa-shield.webp',
+    imageAlt: 'APA Shield dashboard with Email Scan, Domain Scan, Link Verification and Full Scan',
+    links: [
+      { label: 'Open APA Shield', href: 'https://apa-shield.vercel.app/' },
+      { label: 'Open the Security Lab', href: 'https://apa-security-lab.vercel.app/login' },
+    ],
   },
 ];
 

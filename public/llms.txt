@@ -14,6 +14,7 @@ Serves: Nigeria, Cameroon, the United Kingdom and businesses across Africa and i
 - A school whose owner wants to see fees, payroll and expenses from a phone with an audit trail.
 - A solar or energy company that follows up new leads too slowly.
 - A law firm tracking cases and deadlines on paper.
+- A business that wants to check whether its email addresses have been exposed, whether its domain can be spoofed (SPF, DKIM, DMARC, SSL), or whether a link is safe to open.
 - A team that wants hands-on cybersecurity attack and defence training.
 - Any business that wants custom workflow automation built with n8n, Make.com, Vapi, Airtable, Supabase and React.
 
@@ -23,6 +24,7 @@ Serves: Nigeria, Cameroon, the United Kingdom and businesses across Africa and i
 - [Solar Lead Automation](https://www.automationprimeafrica.com/services): personalised savings estimates sent by email and WhatsApp in under 10 seconds, with automatic follow-ups at 24 and 72 hours.
 - [LegalFlow AI](https://www.automationprimeafrica.com/services): six connected workflows behind a branded dashboard for case management, document sorting, deadline tracking, billing and morning briefings for law firms.
 - LedgerEd: school finance and fee transparency platform with digital receipts, two-person payroll approval and a full audit trail. In pilot with a 2,000-student school in Cameroon. https://ledgered.vercel.app
+- APA Shield: cybersecurity web app built by APA's cybersecurity team. Email Scan looks for exposed email addresses, Domain Scan reviews the settings that stop a domain being spoofed, Link Verification checks links for warning signs before they are opened, and Full Scan runs all three. Users can monitor their own email addresses and domains and choose their alerts. https://apa-shield.vercel.app
 - APA Security Lab: cybersecurity training and assessment platform led by APA's cybersecurity team. https://apa-security-lab.vercel.app
 - Custom platforms: booking, invoicing and operations systems built around how a business already works.
 

@@ -14,7 +14,7 @@ export const PAGES = {
   '/services': {
     title: 'Services | AI Voice Agents, Clinic Systems, Lead Automation & LegalFlow AI | Automation Prime Africa',
     description:
-      'AI Voice Concierge for restaurants and clinics, Clinic Management System, Solar Lead Automation and LegalFlow AI for law firms, plus custom platforms and cybersecurity training. Request a demo.',
+      'AI Voice Concierge for restaurants and clinics, Clinic Management System, Solar Lead Automation and LegalFlow AI for law firms, plus custom platforms and cybersecurity tools. Request a demo.',
   },
   '/about': {
     title: 'About | Automation Prime Africa, founded by Lauren Jude',
